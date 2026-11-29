@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucknow G+4 Rental Building</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a drawing-set binder — title block header, then sheets, model, flats, money, schedules, checklist in one column */
+:root{
+  --paper:#F2F5F4;--sheet:#FFFFFF;--ink:#1D2327;--ink-2:#4A555C;--muted:#7D888E;--rule:#D3DADC;
+  --accent:#1F6F8B;--accent-ink:#FFFFFF;--dim:#B03A2E;--chip:#E3ECEF;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;--f-body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;--f-mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#111517;--sheet:#192024;--ink:#E5EBED;--ink-2:#AEB8BD;--muted:#7F8B91;--rule:#2D373B;--accent:#62B5D1;--accent-ink:#0C1A20;--dim:#E07A6E;--chip:#203239;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#111517;--sheet:#192024;--ink:#E5EBED;--ink-2:#AEB8BD;--muted:#7F8B91;--rule:#2D373B;--accent:#62B5D1;--accent-ink:#0C1A20;--dim:#E07A6E;--chip:#203239;color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(26px,4vw,36px)}h2{font-size:22px}h3{font-size:16px}
+p{margin:0;max-width:68ch}
+.lbl{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tblock{border:1.5px solid var(--ink);background:var(--sheet);display:grid;grid-template-columns:1.4fr 1fr}
+.tblock .main{padding:22px;display:grid;gap:10px;border-right:1px solid var(--ink);min-width:0}
+.tblock dl{margin:0;display:grid;grid-template-columns:auto 1fr}
+.tblock dt,.tblock dd{margin:0;padding:8px 14px;border-bottom:1px solid var(--rule);font-size:13px}
+.tblock dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--rule)}
+.tblock dd{font-variant-numeric:tabular-nums}
+@media (max-width:720px){.tblock{grid-template-columns:1fr}.tblock .main{border-right:0;border-bottom:1px solid var(--ink)}}
+section{display:grid;gap:14px;min-width:0}
+.sechead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{font-family:var(--f-mono);font-size:12px;padding:7px 11px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:4px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tab:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sheetbox{background:var(--sheet);border:1px solid var(--rule);overflow-x:auto}
+.sheetbox svg{display:block;min-width:640px;width:100%;height:auto;font-family:var(--f-body)}
+#v3{width:100%;height:520px;background:var(--sheet);border:1px solid var(--rule);touch-action:none;cursor:grab}
+@media (max-width:600px){#v3{height:400px}}
+.note{font-size:13px;color:var(--ink-2)}
+.tw{overflow-x:auto;background:var(--sheet);border:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--sheet);border:1px solid var(--rule);padding:18px;display:grid;gap:12px;min-width:0}
+.field{display:grid;grid-template-columns:1fr 140px;gap:10px;align-items:center;font-size:13.5px}
+.field input{font:inherit;font-family:var(--f-mono);font-size:13px;padding:6px 8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:4px;width:100%;box-sizing:border-box;text-align:right}
+.out{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--rule);font-size:14px}
+.out b{font-family:var(--f-mono);font-weight:500;font-variant-numeric:tabular-nums}
+.out.big b{font-size:18px;color:var(--accent)}
+.err{color:var(--dim);font-size:13px;min-height:1em}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:8px;background:var(--sheet);border:1px solid var(--rule);padding:16px 18px}
+.check li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:14px}
+.check li::before{content:"";width:12px;height:12px;border:1.5px solid var(--ink-2);margin-top:5px}
+.caveat{border-left:3px solid var(--dim);padding:10px 14px;background:var(--sheet);font-size:13.5px;color:var(--ink-2)}
+.mbtns{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="tblock">
+  <div class="main">
+    <span class="lbl">Drawing set · concept design</span>
+    <h1>Lucknow G+4 Rental Building</h1>
+    <p>Stilt parking with four floors of flats on a 30 × 60 ft west-facing plot. Each floor has a 2BHK at the front and a 1BHK at the rear, plus one 1BHK at the back of the ground floor. Every room gets daylight from the road side, the rear, an open court or an open-to-sky (OTS) shaft.</p>
+  </div>
+  <dl>
+    <dt>Plot</dt><dd>30'-0" × 60'-0" · 1,800 sq ft</dd>
+    <dt>Facing</dt><dd>West road, not a corner</dd>
+    <dt>Floors</dt><dd>Stilt + 4 · lift + stair</dd>
+    <dt>Flats</dt><dd>4 × 2BHK, 5 × 1BHK (9 in all)</dd>
+    <dt>Built-up</dt><dd>≈ 6,650 sq ft</dd>
+    <dt>Height</dt><dd>54'-3" to parapet</dd>
+  </dl>
+</header>
+
+<section id="drawings" aria-labelledby="h-dr">
+  <div class="sechead"><h2 id="h-dr">Drawings</h2><span class="lbl">Dimensions in feet-inches</span></div>
+  <div class="tabs" id="sheetTabs" role="group" aria-label="Drawing sheets"></div>
+  <div class="sheetbox" id="dw"></div>
+  <p class="note">Plans are north-up with the road on the left. A–F are the column grid lines. On a phone, scroll a sheet sideways to see all of it.</p>
+</section>
+
+<section aria-labelledby="h-3d">
+  <div class="sechead"><h2 id="h-3d">3D model</h2><span class="lbl">Drag to turn · scroll to zoom</span></div>
+  <div id="v3"></div>
+  <div class="mbtns" id="mbtns"></div>
+  <p class="note" id="cap3"></p>
+</section>
+
+<section aria-labelledby="h-fl">
+  <div class="sechead"><h2 id="h-fl">Flats and interiors</h2></div>
+  <div class="tw"><table>
+    <tr><th>Flat</th><th>Where</th><th>Built-up</th><th>Carpet</th><th>Rooms</th><th>Suits</th></tr>
+    <tr><td>A · 2BHK</td><td>Floors 1–4, road side</td><td class="n">≈ 720 sq ft</td><td class="n">≈ 610 sq ft</td><td>Bedroom 1 12'×11' with toilet, bedroom 2 14'×8'6" on the court with walk-in wardrobe, second toilet 6'×5', living 12'×19', dining, kitchen 6'×9', 3' balcony</td><td>Small families</td></tr>
+    <tr><td>B · 1BHK</td><td>Floors 1–4, rear</td><td class="n">≈ 530 sq ft</td><td class="n">≈ 450 sq ft</td><td>Bedroom 12'×11' with toilet, living 12'×19', dining, kitchen 6'×9', store, 3' balcony</td><td>Couples, working professionals</td></tr>
+    <tr><td>G · 1BHK</td><td>Ground, rear</td><td class="n">≈ 530 sq ft</td><td class="n">≈ 450 sq ft</td><td>Same plan as B, raised 9" above the stilt floor</td><td>Older tenants who want no stairs</td></tr>
+  </table></div>
+  <div class="tw"><table>
+    <tr><th>Room</th><th>Floor and walls</th><th>Provided (semi-furnished)</th></tr>
+    <tr><td>Living</td><td>2'×4' vitrified tiles; one textured or wood-panel feature wall</td><td>TV unit with concealed wiring, fan, LED panel lights, 2 AC points, inverter wiring</td></tr>
+    <tr><td>Bedrooms</td><td>Wood-finish tiles</td><td>Floor-to-ceiling laminate wardrobe, bed-back panel, AC point, curtain tracks, study light point</td></tr>
+    <tr><td>Kitchen</td><td>Anti-skid floor, granite top, tiles 2' above the counter</td><td>Modular cabinets, chimney point, RO point, fridge niche, window to OTS shaft</td></tr>
+    <tr><td>Toilets</td><td>Anti-skid floor, wall tiles to 7'</td><td>Glass shower partition, wall-hung WC, geyser, mirror cabinet, exhaust fan</td></tr>
+    <tr><td>Balconies</td><td>Toughened glass railing 3'-6", planter boxes</td><td>Washing machine point, drying rack, wall light</td></tr>
+    <tr><td>Common areas</td><td>Granite stairs, tiled lobby</td><td>Lift, video door phone, CCTV, prepaid meter per flat, fibre internet ducting to every flat</td></tr>
+  </table></div>
+</section>
+
+<section aria-labelledby="h-money">
+  <div class="sechead"><h2 id="h-money">Rent and cost</h2><span class="lbl">Example figures · edit to match your quotes</span></div>
+  <form class="calc" id="calc" novalidate>
+    <div class="panel">
+      <h3>Inputs</h3>
+      <label class="field" for="r2">Rent per 2BHK (₹/month)<input id="r2" type="number" min="0" step="500" value="20000"></label>
+      <label class="field" for="r1">Rent per 1BHK, floors 1–4 (₹/month)<input id="r1" type="number" min="0" step="500" value="13500"></label>
+      <label class="field" for="rg">Rent for ground 1BHK (₹/month)<input id="rg" type="number" min="0" step="500" value="12500"></label>
+      <label class="field" for="vac">Vacancy allowance (%)<input id="vac" type="number" min="0" max="100" step="1" value="8"></label>
+      <label class="field" for="rate">Construction rate (₹/sq ft)<input id="rate" type="number" min="0" step="50" value="2600"></label>
+      <label class="field" for="area">Built-up area (sq ft)<input id="area" type="number" min="0" step="50" value="6650"></label>
+      <label class="field" for="lift">Lift, supplied and installed (₹)<input id="lift" type="number" min="0" step="50000" value="1400000"></label>
+      <label class="field" for="furn">Semi-furnishing per flat (₹)<input id="furn" type="number" min="0" step="10000" value="150000"></label>
+      <p class="err" id="cerr" role="alert"></p>
+    </div>
+    <div class="panel" aria-live="polite">
+      <h3>Results</h3>
+      <div class="out"><span>Rent per month, all 9 flats</span><b id="oM"></b></div>
+      <div class="out"><span>Rent per year after vacancy</span><b id="oY"></b></div>
+      <div class="out"><span>Building cost</span><b id="oB"></b></div>
+      <div class="out"><span>Lift and furnishing</span><b id="oF"></b></div>
+      <div class="out"><span>Total project cost (excluding land)</span><b id="oT"></b></div>
+      <div class="out big"><span>Gross rental yield</span><b id="oYd"></b></div>
+      <div class="out"><span>Years of rent to recover the cost</span><b id="oPb"></b></div>
+      <p class="note">These are rough 2026 Lucknow figures for areas like Gomti Nagar, Indira Nagar and Aliganj. Check them with local builders and brokers.</p>
+    </div>
+  </form>
+</section>
+
+<section aria-labelledby="h-sch">
+  <div class="sechead"><h2 id="h-sch">Schedules</h2><span class="lbl">Sheet A-06</span></div>
+  <h3>Doors and windows</h3>
+  <div class="tw"><table>
+    <tr><th>Mark</th><th>Item</th><th>Size (W × H)</th><th>Sill</th><th>Nos.</th></tr>
+    <tr><td>D1</td><td>Flat main door, flush with veneer, digital lock</td><td class="n">3'-0" × 7'-0"</td><td>—</td><td class="n">9</td></tr>
+    <tr><td>D2</td><td>Bedroom door, flush</td><td class="n">3'-0" × 7'-0"</td><td>—</td><td class="n">13</td></tr>
+    <tr><td>D3</td><td>Toilet or utility door, WPC</td><td class="n">2'-6" × 7'-0"</td><td>—</td><td class="n">15</td></tr>
+    <tr><td>D4</td><td>Store or walk-in wardrobe door</td><td class="n">2'-6" × 7'-0"</td><td>—</td><td class="n">13</td></tr>
+    <tr><td>SD</td><td>Balcony sliding door, UPVC with glass</td><td class="n">6'-0" × 7'-0"</td><td>—</td><td class="n">9</td></tr>
+    <tr><td>W1</td><td>Bedroom window, UPVC sliding, mesh and grill</td><td class="n">7'-0" × 4'-0"</td><td class="n">3'-0"</td><td class="n">9</td></tr>
+    <tr><td>W2</td><td>Living room window</td><td class="n">6'-6" × 4'-0"</td><td class="n">3'-0"</td><td class="n">9</td></tr>
+    <tr><td>W3</td><td>Kitchen window to OTS shaft</td><td class="n">2'-0" × 3'-0"</td><td class="n">4'-0"</td><td class="n">9</td></tr>
+    <tr><td>W4</td><td>Bedroom 2 window to court</td><td class="n">8'-0" × 4'-0"</td><td class="n">3'-0"</td><td class="n">4</td></tr>
+    <tr><td>V</td><td>Toilet ventilator, glass louvre</td><td class="n">2'-0" × 1'-6"</td><td class="n">6'-6"</td><td class="n">9</td></tr>
+  </table></div>
+  <h3>Area statement (approx.)</h3>
+  <div class="tw"><table>
+    <tr><th>Item</th><th>Built-up (sq ft)</th><th>Carpet (sq ft)</th><th>Balcony (sq ft)</th><th>Count</th></tr>
+    <tr><td>Flat A · 2BHK, floors 1–4</td><td class="n">720</td><td class="n">610</td><td class="n">84</td><td class="n">4</td></tr>
+    <tr><td>Flat B · 1BHK, floors 1–4</td><td class="n">530</td><td class="n">450</td><td class="n">84</td><td class="n">4</td></tr>
+    <tr><td>Flat G · 1BHK, ground rear</td><td class="n">530</td><td class="n">450</td><td>—</td><td class="n">1</td></tr>
+    <tr><td>Core per level (lobby, lift, stair)</td><td class="n">175</td><td>—</td><td>—</td><td class="n">6 levels</td></tr>
+    <tr><td>Ground services (meters, pump room)</td><td class="n">70</td><td>—</td><td>—</td><td class="n">1</td></tr>
+    <tr><td>Total building</td><td class="n">≈ 6,650</td><td class="n">≈ 5,090</td><td class="n">672</td><td class="n">9 flats</td></tr>
+  </table></div>
+  <h3>Structure and services</h3>
+  <div class="tw"><table>
+    <tr><th>System</th><th>Specification</th></tr>
+    <tr><td>Frame</td><td>RCC frame, M25 concrete, Fe500D steel, designed for G+4 in seismic zone III. Columns about 9"×15" (9"×18" at the core), to be confirmed by the structural engineer.</td></tr>
+    <tr><td>Foundation</td><td>Isolated footings about 5'×5' at 6'-0" depth; final size after a soil test.</td></tr>
+    <tr><td>Slabs and beams</td><td>5" slabs, 9"×18" beams, floor to floor 10'-0".</td></tr>
+    <tr><td>Walls</td><td>9" external and party walls (brick or AAC), 4½" internal partitions.</td></tr>
+    <tr><td>Stair</td><td>Dog-leg, two flights of 3'-9", 16 risers of 7½" and treads of 10" per floor, mid-landing 3'-2".</td></tr>
+    <tr><td>Lift</td><td>6-passenger machine-room-less lift, shaft 6'-0"×6'-0", pit 5'-0".</td></tr>
+    <tr><td>Water</td><td>Sump about 4,000 L, 2 × 2,000 L tanks on the mumty roof, RO point in each kitchen.</td></tr>
+    <tr><td>Electrical</td><td>Prepaid meter for each of the 9 flats plus a common meter, 3-phase supply, inverter or DG backup for the lift and common lights.</td></tr>
+    <tr><td>Plumbing</td><td>Separate soil and waste stacks in the OTS shafts, toilet exhaust ducts, 4" rainwater pipes, sewer connection to the LMC line.</td></tr>
+  </table></div>
+</section>
+
+<section aria-labelledby="h-arch">
+  <div class="sechead"><h2 id="h-arch">For your architect</h2></div>
+  <ul class="check">
+    <li>Confirm LDA setbacks, ground coverage, FAR and the height limit for this plot and road width before the drawings are finalised.</li>
+    <li>Get a soil test and have a structural engineer design the columns, beams and footings for G+4 in seismic zone III.</li>
+    <li>Keep the column grid A–F and the lines at 0', 11', 22' and 30' unchanged on every floor, so floor plans and pipe shafts stack.</li>
+    <li>Run the plumbing stacks inside the two OTS shafts and the toilet ducts, with access doors for repairs.</li>
+    <li>Provide 9 prepaid meter points, a common meter and a 3-phase supply; size backup power for the lift.</li>
+    <li>Check that the lift supplier's 6'×6' shaft, pit and overhead height match the section drawing.</li>
+    <li>Prepare the LDA submission drawings and working drawings from this concept set.</li>
+  </ul>
+  <p class="caveat">This is a concept design for discussion. It is not an approved map or a structural design. Go by the written dimensions, not by measuring the drawings on screen.</p>
+</section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------- 2D drawing sheets ---------- */
+const NS='http://www.w3.org/2000/svg';let G,S,X,Y;
+const P='var(--ink)',Sc='var(--ink-2)',Mu='var(--muted)',WF='var(--ink)';
+const E1=.75,I1=.375;const dw=document.getElementById('dw');
+function E(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||G).appendChild(e);return e;}
+function T(x,y,s,o){o=o||{};const e=E('text',{x:x,y:y,'text-anchor':o.a||'middle','dominant-baseline':'central','font-size':o.fs||12,fill:o.c||Sc,'font-weight':o.w||400});e.textContent=s;return e;}
+function L(x1,y1,x2,y2,o){o=o||{};return E('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:o.c||Sc,'stroke-width':o.w||.6,'stroke-dasharray':o.d||'none'});}
+function R(x,y,w,h,o){o=o||{};return E('rect',{x:x,y:y,width:Math.abs(w),height:Math.abs(h),fill:o.f||'none',stroke:o.s||'none','stroke-width':o.w||.6,'stroke-dasharray':o.d||'none','fill-opacity':o.op==null?1:o.op});}
+function RB(a,b,c,d,o){return R(Math.min(X(a),X(b)),Math.min(Y(c),Y(d)),X(b)-X(a),Y(d)-Y(c),o);}
+function fi(v){v=Math.abs(v)+1e-6;let f=Math.floor(v),i=Math.round((v-f)*12);if(i===12){f++;i=0;}return f+"'-"+i+'"';}
+function pt(hz,al,pp){return hz?[X(al),Y(pp)]:[X(pp),Y(al)];}
+function ln(p,q,o){L(p[0],p[1],q[0],q[1],o);}
+function wall(x1,z1,x2,z2,t,ops){ops=ops||[];const hz=z1===z2,a=hz?x1:z1,b=hz?x2:z2,c=hz?z1:x1;
+const seg=(s,e)=>{if(e-s<.01)return;if(hz)RB(s,e,c-t/2,c+t/2,{f:WF,op:.8});else RB(c-t/2,c+t/2,s,e,{f:WF,op:.8});};
+let cur=a;ops.slice().sort((p,q)=>p[1]-q[1]).forEach(o=>{seg(cur,o[1]);cur=o[2];opn(hz,c,t,o);});seg(cur,b);}
+function opn(hz,c,t,o){const ty=o[0],s=o[1],e=o[2],h=o[3],sd=o[4],lb=o[5];if(ty==='o')return;
+[s,e].forEach(v=>ln(pt(hz,v,c-t/2),pt(hz,v,c+t/2),{c:P,w:.8}));
+if(ty!=='d'){[-t/5,t/5].forEach(k=>ln(pt(hz,s,c+k),pt(hz,e,c+k),{c:P,w:.6}));if(ty==='sd')ln(pt(hz,s,c),pt(hz,(s+e)/2+.4,c),{c:P,w:1});}
+else{const hv=h==='s'?s:e,ov=h==='s'?e:s,w=e-s,H=pt(hz,hv,c),Le=pt(hz,hv,c+sd*w),O=pt(hz,ov,c);ln(H,Le,{c:P,w:1});
+const cr=(Le[0]-H[0])*(O[1]-H[1])-(Le[1]-H[1])*(O[0]-H[0]);E('path',{d:'M'+Le[0]+' '+Le[1]+' A'+(w*S)+' '+(w*S)+' 0 0 '+(cr>0?1:0)+' '+O[0]+' '+O[1],fill:'none',stroke:Sc,'stroke-width':.5});}
+if(lb){const dir=ty==='d'?-sd:sd;const p=pt(hz,(s+e)/2,c+dir*(t/2+1));T(p[0],p[1],lb,{fs:11,c:Mu});}}
+function rm(x,z,n,sz,sm){T(X(x),Y(z)-(sz?8:0),n,{fs:sm?11:13,c:P,w:sm?400:500});if(sz)T(X(x),Y(z)+8,sz,{fs:11});}
+const GX=[0,12,18,32,38,50],GZ=[0,11,22,30];
+function cols(){GX.forEach(x=>GZ.forEach(z=>{const a=Math.min(Math.max(x-.4,0),49.2),b=Math.min(Math.max(z-.65,0),28.7);RB(a,a+.8,b,b+1.3,{f:WF});}));}
+function dH(xs,y){L(X(xs[0]),y,X(xs[xs.length-1]),y,{w:.5});xs.forEach(x=>{L(X(x)-3,y+3,X(x)+3,y-3,{c:P,w:.9});L(X(x),y-6,X(x),y+6,{w:.4});});
+for(let i=0;i<xs.length-1;i++){const w=Math.abs(X(xs[i+1])-X(xs[i]));if(w>=34)T((X(xs[i])+X(xs[i+1]))/2,y-8,fi(xs[i+1]-xs[i]),{fs:11,c:P});}}
+function dV(zs,x,sd){L(x,Y(zs[0]),x,Y(zs[zs.length-1]),{w:.5});zs.forEach(z=>{L(x-3,Y(z)+3,x+3,Y(z)-3,{c:P,w:.9});L(x-6,Y(z),x+6,Y(z),{w:.4});});
+for(let i=0;i<zs.length-1;i++){const h=Math.abs(Y(zs[i+1])-Y(zs[i]));if(h>=15)T(x+sd*7,(Y(zs[i])+Y(zs[i+1]))/2,fi(zs[i+1]-zs[i]),{fs:11,c:P,a:sd<0?'end':'start'});}}
+function bubs(y){[['A',0],['B',12],['C',18],['D',32],['E',38],['F',50]].forEach(g=>{L(X(g[1]),Y(30)+4,X(g[1]),y-9,{w:.4,d:'2 2'});E('circle',{cx:X(g[1]),cy:y,r:9,fill:'none',stroke:Sc,'stroke-width':.6});T(X(g[1]),y,g[0],{fs:11,c:P});});}
+function north(x,y){E('polygon',{points:x+','+(y-14)+' '+(x-6)+','+(y+4)+' '+x+','+y+' '+(x+6)+','+(y+4),fill:P});T(x,y+14,'N',{fs:11,c:P});}
+function sheet(h,d){dw.innerHTML='';const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 680 '+h);s.setAttribute('role','img');const t=document.createElementNS(NS,'title');t.textContent=d;s.appendChild(t);dw.appendChild(s);G=s;R(14,14,652,h-24,{s:Mu,w:.5});}
+function title(y,c,n,notes){L(30,y-16,650,y-16,{w:.5});T(30,y,c,{a:'start',fs:13,c:P,w:500});T(76,y,n,{a:'start',fs:13,c:P});T(650,y,'Dimensions in feet-inches',{a:'end',fs:11});notes.forEach((t,i)=>T(30,y+18*(i+1),t,{a:'start',fs:11}));}
+function stair(){for(let i=1;i<8;i++){const z=21+i*5.83/8;L(X(24),Y(z),X(27.75),Y(z),{w:.5});L(X(28.25),Y(z),X(32),Y(z),{w:.5});}
+RB(27.75,28.25,21,26.83,{s:Sc});L(X(24),Y(26.83),X(32),Y(26.83),{w:.6});
+L(X(30.1),Y(21.5),X(30.1),Y(26),{c:P,w:.8});E('polygon',{points:X(30.1)+','+Y(26.4)+' '+(X(30.1)-3)+','+(Y(26.4)-6)+' '+(X(30.1)+3)+','+(Y(26.4)-6),fill:P});
+L(X(25.9),Y(26.3),X(25.9),Y(21.8),{c:P,w:.8});E('polygon',{points:X(25.9)+','+Y(21.4)+' '+(X(25.9)-3)+','+(Y(21.4)+6)+' '+(X(25.9)+3)+','+(Y(21.4)+6),fill:P});
+T(X(28),Y(28.4),'Mid landing',{fs:11});}
+function lift(){RB(18.7,23.3,24.7,29.3,{s:P,w:.8});L(X(18.7),Y(24.7),X(23.3),Y(29.3),{w:.5});T(X(20.1),Y(28.2),'Lift',{fs:11,c:P});wall(24,24,24,30,E1);wall(18,24,24,24,E1,[['o',19.5,22.5]]);}
+function unitB(tag){wall(32,0,50,0,E1);wall(50,0,50,30,E1,[['w',2,9,'',1,'W1'],['sd',13,19,'',1,'SD'],['w',21.5,28,'',1,'W2']]);wall(32,30,50,30,E1);
+wall(38,0,38,11,I1,[['d',4,6.5,'s',-1,'']]);wall(38,11,50,11,I1,[['d',38.5,41.5,'s',-1,'']]);wall(32,7,38,7,I1);wall(32,11,38,11,I1,[['d',34,36.5,'e',-1,'']]);
+wall(32,21,38,21,I1,[['o',33,36]]);wall(38,21,38,30,I1);wall(35,27,35,30,I1);wall(35,27,38,27,I1,[['w',35.5,37.5,'',1,'']]);
+wall(32,17.5,32,30,E1,[['d',17.75,20.75,'s',1,'D1']]);
+rm(44,7,'Bedroom',"12'-0\" × 11'-0\"");rm(35,3.5,'Toilet','6×7',1);rm(35,9,'Store','',1);rm(35,14.25,'Dining',"6'×6'6\"",1);rm(35,24,'Kitchen','6×9',1);rm(44,19.5,'Living',"12'-0\" × 19'-0\"");T(X(44),Y(23),tag,{fs:11,c:P});T(X(36.5),Y(28.5),'OTS',{fs:11});}
+function A01(){sheet(490,'A-01 Ground floor plan');S=8;X=x=>156+x*S;Y=z=>120+z*S;
+RB(-7,53,0,30,{s:Sc,d:'6 3'});R(38,Y(-2),54,Y(32)-Y(-2),{f:Mu,op:.12});T(65,Y(16),'Road',{fs:11,c:P});T(65,Y(5),'Gate',{fs:11});T(65,Y(5)+13,"12'-0\"",{fs:11});T(65,Y(26.5),'Wicket',{fs:11});
+wall(-7,0,0,0,.6);wall(-7,30,0,30,.6);wall(50,0,53,0,.6);wall(50,30,53,30,.6);wall(53,0,53,30,.6);wall(-7,0,-7,30,.6,[['o',1,13],['d',24.5,28.5,'s',1,'']]);
+L(X(-7)-5,Y(1),X(-7)-5,Y(13),{c:P,w:1.2,d:'4 3'});cols();
+RB(1,17,1,10,{s:Sc,d:'4 3'});RB(1,17,12,20.5,{s:Sc,d:'4 3'});rm(6,5.5,'Car 1',"9'-0\" × 16'-0\"");rm(6,16.25,'Car 2',"8'-6\" × 16'-0\"");
+RB(18.6,31.4,4.6,12,{s:Sc,d:'4 3'});rm(25,8.3,'Two-wheelers','10 bays');T(X(25),Y(2),'OTS court',{fs:11});
+RB(-6,-1,13.5,18.5,{s:Sc,d:'3 2'});T(X(-3.5),Y(16),'Sump',{fs:11});T(X(-3.5),Y(5),'Ramp',{fs:11});T(X(-3.5),Y(7.2),'1:9',{fs:11});rm(5,25.5,'Entry path','',1);
+wall(18,12.5,18,21,E1);wall(18,21,18,30,E1,[['sd',21,24,'',-1,'']]);wall(18,30,32,30,E1);wall(18,12.5,32,12.5,I1);wall(24,12.5,24,17.5,I1);
+wall(18,17.5,32,17.5,E1,[['d',19.5,22,'s',-1,''],['d',27,29.5,'s',-1,'']]);wall(32,0,32,17.5,E1,[['v',.75,2.75,'',-1,'']]);
+stair();lift();unitB('1BHK (ground)');rm(21,14.6,'Meters','',1);rm(28,14.6,'Pump room','',1);rm(25,19.25,'Lobby','',1);
+dH([-7,0,12,18,24,32,38,50,53],96);dH([-7,53],70);dV([0,4,12.5,17.5,21,24,30],604,1);bubs(392);north(642,48);
+title(426,'A-01','Ground (stilt) floor plan · site layout',["Plot 30'-0\" × 60'-0\" (1,800 sq ft), road on west · front open 7'-0\", rear open 3'-0\", sides on boundary","Stilt FFL +0'-9\", clear height 9'-6\" · rear flat FFL +1'-6\" (2 steps) · sump 5'×5'×6' under the drive"]);}
+function unitA(){wall(0,0,0,30,E1,[['w',2,9,'',-1,'W1'],['sd',13,19,'',-1,'SD'],['w',21.5,28,'',-1,'W2']]);wall(0,0,18,0,E1);wall(0,30,32,30,E1);
+wall(12,0,12,11,I1,[['d',4,6.5,'s',1,'']]);wall(0,11,12,11,I1,[['d',8.5,11.5,'e',-1,'']]);wall(12,7,18,7,I1);wall(12,11,18,11,I1,[['d',13.5,16,'s',-1,'']]);
+wall(12,21,18,21,I1,[['o',14,17]]);wall(12,21,12,30,I1);wall(15,27,15,30,I1);wall(12,27,15,27,I1,[['w',12.5,14.5,'',1,'']]);
+wall(18,4,18,17.5,E1,[['o',13,16.5]]);wall(18,17.5,18,30,E1,[['d',17.75,20.75,'s',-1,'D1']]);
+wall(18,0,18,4,E1,[['v',.75,2.75,'',1,'V']]);wall(18,4,32,4,E1,[['w',21,29,'',-1,'W4']]);wall(32,0,32,4,E1,[['v',.75,2.75,'',-1,'V']]);
+wall(18,12.5,32,12.5,I1,[['d',19,21.5,'s',-1,''],['d',29.5,31.5,'e',1,'']]);wall(23,12.5,23,17.5,I1,[['d',13.5,16,'s',1,'']]);wall(29,12.5,29,17.5,I1);wall(18,17.5,32,17.5,E1);wall(32,4,32,17.5,E1);
+rm(6,7,'Bedroom 1',"12'-0\" × 11'-0\"");rm(15,3.5,'Toilet','6×7',1);rm(15,9,'Store','',1);rm(15,14.25,'Dining',"6'×6'6\"",1);rm(15,24,'Kitchen','6×9',1);rm(6,19.5,'Living',"12'-0\" × 19'-0\"");T(X(6),Y(23),'2BHK',{fs:11,c:P});
+rm(25,8.25,'Bedroom 2',"14'-0\" × 8'-6\"");rm(20.5,16.3,'Hall','',1);rm(26,15,'Toilet','6×5',1);rm(30.5,15,'WR','',1);T(X(13.5),Y(28.5),'OTS',{fs:11});}
+function A02(){sheet(500,'A-02 Typical floor plan');S=9;X=x=>122+x*S;Y=z=>120+z*S;
+RB(-3,0,1,29,{s:P,w:.8});L(X(-2.7),Y(1),X(-2.7),Y(29),{c:P,w:.4});RB(50,53,1,29,{s:P,w:.8});L(X(52.7),Y(1),X(52.7),Y(29),{c:P,w:.4});T(X(-1.5),Y(11),'Bal.',{fs:11});T(X(51.5),Y(11),'Bal.',{fs:11});
+cols();unitA();unitB('1BHK');stair();lift();rm(25,19.25,'Lobby','',1);T(X(25),Y(1.2),'OTS court',{fs:11});
+T(X(-4.6),Y(25),'A',{fs:12,c:P,w:500});T(X(55.6),Y(25),'A',{fs:12,c:P,w:500});
+dH([-3,0,12,18,24,32,38,50,53],96);dH([0,50],70);dV([0,11,30],72,-1);dV([0,4,12.5,17.5,21,24,30],612,1);bubs(418);north(642,48);
+title(452,'A-02','Typical floor plan · 1st, 2nd, 3rd and 4th floors',["Flat A 2BHK ≈ 720 sq ft built-up (≈ 610 carpet) · Flat B 1BHK ≈ 530 sq ft built-up (≈ 450 carpet) · balconies 3'-0\" deep","External and party walls 9\", internal 4½\" · OTS = open-to-sky shaft · kitchens open to OTS, toilets with exhaust ducts"]);}
+function A03(){sheet(500,'A-03 Terrace plan');S=9;X=x=>122+x*S;Y=z=>120+z*S;
+wall(0,0,18,0,.5);wall(32,0,50,0,.5);wall(0,0,0,30,.5);wall(50,0,50,30,.5);wall(0,30,18,30,.5);wall(32,30,50,30,.5);
+RB(18,32,0,4,{s:P,d:'4 3'});T(X(25),Y(2),'Court below',{fs:11});RB(12,15,27,30,{s:P,d:'4 3'});RB(35,38,27,30,{s:P,d:'4 3'});RB(-3,0,0,30,{s:P});
+wall(18,17.5,32,17.5,E1,[['d',25,28,'s',-1,'']]);wall(18,17.5,18,30,E1);wall(32,17.5,32,30,E1);wall(18,30,32,30,E1);stair();lift();T(X(25),Y(19.25),'Mumty',{fs:11,c:P});
+E('circle',{cx:X(21),cy:Y(26.6),r:2.4*S,fill:'none',stroke:Sc,'stroke-dasharray':'3 2'});E('circle',{cx:X(28.6),cy:Y(26.6),r:2.4*S,fill:'none',stroke:Sc,'stroke-dasharray':'3 2'});
+[1.5,9.5,17.5].forEach(z=>{RB(39,49,z,z+6.5,{s:P,f:Mu,op:.15});[42.33,45.67].forEach(x=>L(X(x),Y(z),X(x),Y(z+6.5),{w:.4}));});T(X(44),Y(27),'Solar PV ≈ 3 kW',{fs:11});
+RB(1.5,11.5,13,28.5,{s:P,d:'4 3'});[14,15.5,17,18.5,23.5,25,26.5,28].forEach(z=>L(X(1.5),Y(z),X(11.5),Y(z),{w:.3}));T(X(6.5),Y(21),'Pergola sit-out',{fs:11,c:P});
+RB(1.5,11.5,1.5,11,{s:Sc,d:'2 3'});T(X(6.5),Y(6.2),'Drying area',{fs:11,c:P});
+[[1,1],[1,29],[49,1],[49,29]].forEach(p=>E('circle',{cx:X(p[0]),cy:Y(p[1]),r:3,fill:'none',stroke:P,'stroke-width':.8}));T(X(2.2),Y(29),'RWP',{fs:11,a:'start'});
+dH([0,18,32,50],96);dH([0,50],70);dV([0,30],72,-1);dV([0,4,17.5,30],612,1);bubs(418);north(642,48);
+title(452,'A-03','Terrace plan',["Parapet 3'-6\" high · slope 1:100 to 4\" rainwater pipes (RWP) · waterproofing with heat-reflective tiles","Mumty 14'-0\" × 12'-6\", roof +60'-9\" · 2 × 2,000 L tanks on mumty (dashed) · solar for common lights and pumps"]);}
+function win(z1,z2,h1,h2,n){RB(z1,z2,h1,h2,{s:P,f:'#6E9FC2',op:.4});for(let k=1;k<n;k++){const z=z1+(z2-z1)*k/n;L(X(z),Y(h1),X(z),Y(h2),{c:P,w:.4});}}
+function A04(){sheet(660,'A-04 Front elevation');S=7;X=z=>200+z*S;Y=h=>530-h*S;
+L(140,Y(0),470,Y(0),{c:P,w:1});RB(0,30,0,.75,{s:P});RB(1.25,28.75,.75,10.33,{f:Mu,op:.06});
+[[0,1.25],[10.4,11.6],[21.4,22.6],[28.75,30]].forEach(c=>RB(c[0],c[1],.75,10.33,{s:P,f:Mu,op:.25}));
+T(X(5.8),Y(8.3),'Parking',{fs:11});T(X(16.5),Y(8.3),'Parking',{fs:11});T(X(25.7),Y(8.3),'Entry',{fs:11});
+for(let f=1;f<=4;f++){const F=.75+10*f;RB(0,30,F,F+9.58,{s:P});RB(1,29,F-.6,F,{f:Mu,op:.45,s:P,w:.4});
+win(2,9,F+3,F+7,2);win(13,19,F,F+7,3);win(21.5,28,F+3,F+7,2);for(let k=0;k<5;k++)RB(9.6+k*.6,9.85+k*.6,F,F+9.58,{f:'#9A6B43',op:.85});
+RB(1,29,F,F+3.5,{s:P,w:.5,f:'#6E9FC2',op:.12});L(X(1),Y(F+3.5),X(29),Y(F+3.5),{c:P,w:1});}
+RB(0,30,50.33,50.75,{f:Mu,op:.45});RB(0,1,10.33,54.25,{f:'#C0674A',op:.85,s:P,w:.4});RB(29,30,10.33,54.25,{f:'#C0674A',op:.85,s:P,w:.4});RB(0,30,50.75,54.25,{f:'#C0674A',op:.85,s:P,w:.4});RB(11,19,51.5,53.5,{f:'#F2E6CC',s:P,w:.4});
+RB(17.5,30,54.25,60.33,{s:P});RB(17,30,60.33,60.75,{f:Mu,op:.45});RB(18.5,23.5,60.75,64.75,{s:P,f:Mu,op:.3});RB(24.5,29.5,60.75,64.75,{s:P,f:Mu,op:.3});
+for(let z=1.5;z<13;z+=.75)L(X(z),Y(.3),X(z),Y(5),{c:P,w:.5});L(X(1),Y(5),X(13),Y(5),{c:P,w:1});for(let z=25;z<28.5;z+=.75)L(X(z),Y(.3),X(z),Y(5),{c:P,w:.5});L(X(24.5),Y(5),X(28.5),Y(5),{c:P,w:1});
+RB(14,24.5,0,5,{s:P,f:'#CDBFAD',op:.9});[[0,1],[13,14],[28.5,30]].forEach(c=>RB(c[0],c[1],0,6,{s:P,f:'#CDBFAD',op:.9}));
+[[.75,"+0'-9\" Stilt FFL"],[10.75,"+10'-9\" 1st FFL"],[20.75,"+20'-9\" 2nd FFL"],[30.75,"+30'-9\" 3rd FFL"],[40.75,"+40'-9\" 4th FFL"],[50.75,"+50'-9\" Terrace"],[54.25,"+54'-3\" Parapet"],[60.75,"+60'-9\" Mumty roof"],[64.75,"+64'-9\" Tank top"]].forEach(m=>{const y=Y(m[0]);L(X(30)+8,y,X(30)+26,y,{w:.5});E('polygon',{points:(X(30)+14)+','+y+' '+(X(30)+10)+','+(y-6)+' '+(X(30)+18)+','+(y-6),fill:P});T(X(30)+30,y,m[1],{a:'start',fs:11,c:P});});
+dV([0,.75,10.75,20.75,30.75,40.75,50.75,54.25,60.75],178,-1);dH([0,2,9,13,19,21.5,28,30],Y(0)+24);dH([0,30],580);
+title(612,'A-04','Front (west) elevation',["Terracotta-tone frame (exterior tiles or ACP) · toughened glass railing 3'-6\" · HPL wood-finish louvres","Off-white texture paint · UPVC windows and sliding doors · MS powder-coated gate and wicket"]);}
+function A05(){sheet(670,'A-05 Section A-A');S=6.5;X=x=>150+x*S;Y=h=>520-h*S;
+RB(-7,53,-7,0,{f:Mu,op:.1});L(X(-9),Y(0),X(53),Y(0),{c:P,w:1});T(X(-8),Y(1.5),'Road',{fs:11,a:'start'});
+[0,12,18,32,38,50].forEach(x=>{RB(x-2.5,x+2.5,-6,-4.5,{s:Sc,d:'3 2'});RB(x-.6,x+.6,-4.5,0,{s:Sc,d:'3 2'});});
+RB(0,50,0,.75,{f:WF,op:.8});RB(17.625,18.375,-5,0,{f:WF,op:.8});RB(23.625,24.375,-5,0,{f:WF,op:.8});RB(17.625,24.375,-5.5,-5,{f:WF,op:.8});
+for(let f=1;f<=5;f++){const F=.75+10*f;RB(0,24,F-.42,F,{f:WF,op:.8});RB(32,50,F-.42,F,{f:WF,op:.8});
+if(f<5){RB(-3,0,F-.42,F,{f:WF,op:.8});RB(50,53,F-.42,F,{f:WF,op:.8});RB(-3,-2.8,F,F+3.5,{f:'#6E9FC2',op:.6});RB(52.8,53,F,F+3.5,{f:'#6E9FC2',op:.6});}}
+for(let f=0;f<=4;f++){const B=.75+10*f,Tp=B+9.58;const ws=f?[[0,E1,1],[12,I1],[18,E1],[24,E1],[32,E1],[38,I1],[50,E1,1]]:[[18,E1],[24,E1],[32,E1],[38,I1],[50,E1,1]];
+ws.forEach(w=>{const a=w[0]-w[1]/2,b=w[0]+w[1]/2;if(w[2]){RB(a,b,B,B+3,{f:WF,op:.8});RB(a,b,B+7,Tp,{f:WF,op:.8});L(X(a),Y(B+3),X(a),Y(B+7),{c:P,w:.5});L(X(b),Y(B+3),X(b),Y(B+7),{c:P,w:.5});}else RB(a,b,B,Tp,{f:WF,op:.8});});
+RB(28.25,32,B+2.83,B+3.43,{f:WF,op:.8});RB(24,27.75,B+5.97,B+6.57,{f:WF,op:.8});RB(24,32,B+4.5,B+5,{s:Sc,d:'3 2'});}
+RB(-.4,.4,.75,10.33,{s:Sc});RB(11.6,12.4,.75,10.33,{s:Sc});RB(-3.4,-.2,10.33,54.25,{s:Sc,w:.4});
+RB(-.25,.25,50.75,54.25,{f:WF,op:.8});RB(49.75,50.25,50.75,54.25,{f:WF,op:.8});
+RB(17.625,18.375,50.75,60.33,{f:WF,op:.8});RB(31.625,32.375,50.75,60.33,{f:WF,op:.8});RB(23.625,24.375,50.75,60.33,{f:WF,op:.8});RB(17.625,32.375,60.33,60.75,{f:WF,op:.8});
+RB(18.5,23.5,60.75,64.75,{s:P});RB(26,31,60.75,64.75,{s:P});
+T(X(6),Y(25.75),'Living',{fs:11});T(X(15),Y(25.75),'Kitchen',{fs:11});T(X(21),Y(25.75),'Lift',{fs:11});T(X(35),Y(25.75),'Kitchen',{fs:11});T(X(44),Y(25.75),'Living',{fs:11});
+T(X(6),Y(5.5),'Stilt parking',{fs:11});T(X(44),Y(5.5),'Living',{fs:11});T(X(21),Y(5.5),'Lift',{fs:11});T(X(8),Y(52.5),'Terrace',{fs:11});T(X(42),Y(52.5),'Terrace',{fs:11});T(X(28),Y(56.5),'Mumty',{fs:11,c:P});
+[[-6,"-6'-0\" Footing base"],[.75,"+0'-9\" Stilt FFL"],[10.75,"+10'-9\" 1st FFL"],[20.75,"+20'-9\" 2nd FFL"],[30.75,"+30'-9\" 3rd FFL"],[40.75,"+40'-9\" 4th FFL"],[50.75,"+50'-9\" Terrace"],[60.75,"+60'-9\" Mumty roof"]].forEach(m=>{const y=Y(m[0]),x0=X(53)+8;L(x0,y,x0+18,y,{w:.5});E('polygon',{points:(x0+6)+','+y+' '+(x0+2)+','+(y-6)+' '+(x0+10)+','+(y-6),fill:P});T(x0+22,y,m[1],{a:'start',fs:11,c:P});});
+dV([-6,0,.75,10.75,20.75,30.75,40.75,50.75,54.25,60.75],96,-1);dH([-7,0,12,18,24,32,38,50,53],590);
+title(622,'A-05','Section A-A (cut 25\'-0" from north wall, looking south)',["RCC frame · slabs 5\" · beams 9\"×18\" · floor to floor 10'-0\" · dog-leg stair, 16 risers of 7½\", treads 10\"","Isolated footings ≈ 5'×5' at 6'-0\" depth (confirm by soil test) · lift pit 5'-0\" · parapet 3'-6\""]);}
+const sheets=[['a-01','A-01 Ground',A01],['a-02','A-02 Typical floor',A02],['a-03','A-03 Terrace',A03],['a-04','A-04 Elevation',A04],['a-05','A-05 Section A-A',A05]];
+const nav=document.getElementById('sheetTabs');
+function openSheet(id){const s=sheets.find(x=>x[0]===id)||sheets[1];[...nav.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===s[0]?'true':'false'));s[2]();}
+sheets.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=s[1];b.dataset.id=s[0];b.setAttribute('aria-pressed','false');b.onclick=()=>{openSheet(s[0]);try{history.replaceState(null,'','#'+s[0]);}catch(e){}};nav.appendChild(b);});
+openSheet((location.hash||'').slice(1)||'a-02');
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(sheets.some(s=>s[0]===h))openSheet(h);});
+
+/* ---------- Rent and cost calculator ---------- */
+function inr(n){if(n>=1e7)return '₹'+(n/1e7).toFixed(2)+' crore';if(n>=1e5)return '₹'+(n/1e5).toFixed(2)+' lakh';return '₹'+Math.round(n).toLocaleString('en-IN');}
+const ids=['r2','r1','rg','vac','rate','area','lift','furn'];
+function calc(){const v={};for(const id of ids){const x=parseFloat(document.getElementById(id).value);if(!isFinite(x)||x<0){document.getElementById('cerr').textContent='Enter a number of zero or more in every box.';return;}v[id]=x;}
+if(v.vac>100){document.getElementById('cerr').textContent='Vacancy must be between 0 and 100%.';return;}
+document.getElementById('cerr').textContent='';
+const month=4*v.r2+4*v.r1+v.rg,year=month*12*(1-v.vac/100),build=v.rate*v.area,extra=v.lift+9*v.furn,total=build+extra;
+document.getElementById('oM').textContent=inr(month);document.getElementById('oY').textContent=inr(year);document.getElementById('oB').textContent=inr(build);
+document.getElementById('oF').textContent=inr(extra);document.getElementById('oT').textContent=inr(total);
+document.getElementById('oYd').textContent=total>0?(year/total*100).toFixed(1)+'%':'—';document.getElementById('oPb').textContent=year>0?(total/year).toFixed(1)+' years':'—';}
+document.getElementById('calc').addEventListener('input',calc);document.getElementById('calc').addEventListener('submit',e=>e.preventDefault());calc();
+
+/* ---------- 3D model ---------- */
+(function(){if(!window.THREE){document.getElementById('cap3').textContent='The 3D model could not load in this browser.';return;}
+const el=document.getElementById('v3');let Wd=el.clientWidth,H=el.clientHeight;
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(38,Wd/H,1,2000);
+const R3=new THREE.WebGLRenderer({antialias:true,alpha:true});R3.setPixelRatio(Math.min(devicePixelRatio,2));R3.setSize(Wd,H);el.appendChild(R3.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x80786a,0.85));const sun=new THREE.DirectionalLight(0xffffff,0.5);sun.position.set(-50,120,70);scene.add(sun);
+const mc={};function M(c,o){o=o||1;const k=c+o;if(!mc[k])mc[k]=new THREE.MeshLambertMaterial({color:c,transparent:o<1,opacity:o});return mc[k];}
+function B(g,x1,x2,y1,y2,z1,z2,c,o){const m=new THREE.Mesh(new THREE.BoxGeometry(Math.max(x2-x1,.05),Math.max(y2-y1,.05),Math.max(z2-z1,.05)),M(c,o));m.position.set((x1+x2)/2,(y1+y2)/2,(z1+z2)/2);g.add(m);return m;}
+function Cy(g,r,h,x,y,z,c){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,16),M(c));m.position.set(x,y,z);g.add(m);return m;}
+const C={wall:'#EFE8DC',side:'#DCCDB8',part:'#F6F2EB',slab:'#BDB6AA',glass:'#6E9FC2',wood:'#9A6B43',dk:'#6B4A33',terra:'#C0674A',fA:'#D9C2A0',core:'#C9C3BA',green:'#6E9A4F',white:'#FAFAF7',top:'#3B3B3B',cab:'#E8E3DA',tile:'#C9D3D8'};
+const col=k=>k==='wall'?C.wall:k==='side'?C.side:C.part;
+function W(g,y,x1,z1,x2,z2,t,ops,c){ops=ops||[];const hz=z1===z2,a=hz?x1:z1,b=hz?x2:z2,cc=hz?z1:x1;
+const bx=(s,e,h1,h2,cl,o)=>{if(e-s<.01||h2-h1<.01)return;if(hz)B(g,s,e,y+h1,y+h2,cc-t/2,cc+t/2,cl,o);else B(g,cc-t/2,cc+t/2,y+h1,y+h2,s,e,cl,o);};
+let cur=a;ops.slice().sort((p,q)=>p[1]-q[1]).forEach(o=>{bx(cur,o[1],0,9.5,c);const ty=o[0],sill=ty==='w'?(o[3]||3):ty==='v'?6.5:0,head=ty==='v'?8:7;
+bx(o[1],o[2],0,sill,c);bx(o[1],o[2],head,9.5,c);
+if(ty==='w'||ty==='v'||ty==='sd'){if(hz)B(g,o[1],o[2],y+sill,y+head,cc-.05,cc+.05,C.glass,.45);else B(g,cc-.05,cc+.05,y+sill,y+head,o[1],o[2],C.glass,.45);}cur=o[2];});bx(cur,b,0,9.5,c);}
+const WB=[[32,0,50,0,E1,[],'side'],[50,0,50,30,E1,[['w',2,9],['sd',13,19],['w',21.5,28]],'wall'],[32,30,50,30,E1,[],'side'],
+[38,0,38,11,I1,[['d',4,6.5]]],[38,11,50,11,I1,[['d',38.5,41.5]]],[32,7,38,7,I1],[32,11,38,11,I1,[['d',34,36.5]]],[32,21,38,21,I1,[['o',33,36]]],[38,21,38,30,I1],[35,27,35,30,I1],[35,27,38,27,I1,[['w',35.5,37.5,4]]],
+[32,17.5,32,30,E1,[['d',17.75,20.75]]],[24,24,24,30,E1],[18,24,24,24,E1,[['o',19.5,22.5]]]];
+const WT=WB.concat([[0,0,0,30,E1,[['w',2,9],['sd',13,19],['w',21.5,28]],'wall'],[0,0,18,0,E1,[],'side'],[0,30,32,30,E1,[],'side'],
+[12,0,12,11,I1,[['d',4,6.5]]],[0,11,12,11,I1,[['d',8.5,11.5]]],[12,7,18,7,I1],[12,11,18,11,I1,[['d',13.5,16]]],[12,21,18,21,I1,[['o',14,17]]],[12,21,12,30,I1],[15,27,15,30,I1],[12,27,15,27,I1,[['w',12.5,14.5,4]]],
+[18,4,18,17.5,E1,[['o',13,16.5]]],[18,17.5,18,30,E1,[['d',17.75,20.75]]],[18,0,18,4,E1,[['v',.75,2.75]],'side'],[18,4,32,4,E1,[['w',21,29]],'side'],[32,0,32,4,E1,[['v',.75,2.75]],'side'],
+[18,12.5,32,12.5,I1,[['d',19,21.5],['d',29.5,31.5]]],[23,12.5,23,17.5,I1,[['d',13.5,16]]],[29,12.5,29,17.5,I1],[18,17.5,32,17.5,E1],[32,4,32,17.5,E1]]);
+const WG=WB.concat([[18,12.5,18,21,E1],[18,21,18,30,E1,[['sd',21,24]]],[18,30,32,30,E1,[],'side'],[18,12.5,32,12.5,I1],[24,12.5,24,17.5,I1],[18,17.5,32,17.5,E1,[['d',19.5,22],['d',27,29.5]]],[32,0,32,17.5,E1,[['v',.75,2.75]]]]);
+const SL=[[0,12,0,30],[12,15,0,27],[15,18,0,30],[18,24,4,30],[24,32,4,21],[32,35,0,30],[35,38,0,27],[38,50,0,30]];
+function fA(g,y,m){const f=(x1,x2,h1,h2,z1,z2,c,o)=>m?B(g,50-x2,50-x1,y+h1,y+h2,z1,z2,c,o):B(g,x1,x2,y+h1,y+h2,z1,z2,c,o);
+[[0,12,0,30],[12,18,0,27],[15,18,27,30]].forEach(r=>f(r[0],r[1],0,.05,r[2],r[3],C.fA));f(12,18,.05,.08,0,7,C.tile);f(12,18,.05,.08,21,27,C.tile);f(15,18,.05,.08,27,30,C.tile);
+f(3,8,0,1.2,.4,7,C.wood);f(3.1,7.9,1.2,1.9,.6,7,C.white);f(3.1,7.9,1.9,2.05,3,7,m?'#8FA36B':'#7E93B8');f(3.4,5.3,1.9,2.4,.8,2.2,'#fff');f(5.7,7.6,1.9,2.4,.8,2.2,'#fff');f(3,8,0,3.6,.4,.7,C.wood);
+f(1.6,2.8,0,2,.5,1.8,C.dk);f(8.2,9.4,0,2,.5,1.8,C.dk);f(1,6,0,7,9.3,10.6,'#B08560');f(4,7,7.5,8.4,.4,1,'#fff');
+f(12.4,15,0,7,.4,2.6,'#BFE0F0',.35);f(16,17.5,0,1.3,.5,2,C.white);f(16.6,17.6,0,2.8,4.5,6.2,C.white);f(12.5,17.5,0,6,7.4,8.2,'#B08560');
+f(2.5,9.5,.05,.09,18.5,26,'#C9A27E');f(2,9,0,1.5,26.8,29.4,'#56698C');f(2,9,0,3,29,29.6,'#4A5B7A');f(2,2.6,0,2.2,26.8,29.4,'#4A5B7A');f(8.4,9,0,2.2,26.8,29.4,'#4A5B7A');
+f(4,7,0,1.3,22.5,24.5,C.wood);f(3,8,0,1.6,11.4,12.6,'#5A4535');f(3.5,7.5,3,5.4,11.4,11.55,'#111');f(.6,1.6,0,1,19.5,20.5,C.dk);f(.4,1.8,1,3.5,19.3,20.7,C.green);
+f(13.5,16.5,2.3,2.5,12.5,16,C.wood);f(14.7,15.3,0,2.3,13.9,14.6,C.dk);[[12.6,13.4,12.8,13.8],[12.6,13.4,14.7,15.7],[16.6,17.4,12.8,13.8],[16.6,17.4,14.7,15.7]].forEach(a=>f(a[0],a[1],0,1.5,a[2],a[3],C.dk));
+f(16,17.6,0,3,21.4,29.6,C.cab);f(15.9,17.6,3,3.15,21.4,29.6,C.top);f(16.3,17.3,3.15,3.22,25,26.6,'#111');f(12.4,14.2,0,6,21.4,23.2,'#D5DADF');f(12.4,13.4,0,3,17.8,20.6,C.dk);}
+function fM(g,y){const f=(x1,x2,h1,h2,z1,z2,c,o)=>B(g,x1,x2,y+h1,y+h2,z1,z2,c,o);
+f(18,32,0,.05,4,17.5,C.fA);f(23,29,.05,.08,12.5,17.5,C.tile);
+f(25.4,31.6,0,1.2,5.5,10.5,C.wood);f(25.5,31.4,1.2,1.9,5.7,10.3,C.white);f(25.5,29.3,1.9,2.05,5.7,10.3,'#D9825F');f(31.2,31.6,0,3.6,5.5,10.5,C.wood);f(29.8,31.1,1.9,2.4,5.9,7.9,'#fff');f(29.8,31.1,1.9,2.4,8.1,10.1,'#fff');
+f(24.2,25.2,0,2,5.5,6.7,C.dk);f(18.5,21.5,2.3,2.5,4.5,6.2,C.wood);f(18.5,21.5,0,2.3,4.5,4.7,C.dk);f(19.5,20.6,0,1.6,6.6,7.6,'#333');f(19.5,24.5,.05,.09,7,11.5,'#BFA58A');
+f(27.4,28.8,0,1.3,13,14.4,C.white);f(23.5,24.7,0,2.8,16.2,17.2,C.white);f(26.3,28.8,0,7,15,17.2,'#BFE0F0',.35);f(29.3,30.2,0,7,12.9,17.2,'#B08560');f(30.8,31.7,0,7,12.9,17.2,'#B08560');}
+function K(g,y){B(g,18,32,y,y+.05,17.5,21,C.core);B(g,18,24,y,y+.05,21,24,C.core);B(g,18.4,23.6,y,y+9.5,24.4,29.6,'#9AA3AD');B(g,19.5,22.5,y,y+7,24.3,24.4,'#D0D5DA');
+for(let i=0;i<8;i++){B(g,28.25,32,y,y+(i+1)*.625,21+i*.729,21+(i+1)*.729,'#B5ADA2');B(g,24,27.75,y,y+5+(i+1)*.625,26.83-(i+1)*.729,26.83-i*.729,'#B5ADA2');}B(g,24,32,y,y+5,26.83,30,'#A9A197');}
+function spr(t,sc){const c=document.createElement('canvas'),x=c.getContext('2d'),fs=44,fn='500 '+fs+'px "IBM Plex Sans", sans-serif';x.font=fn;const w=Math.ceil(x.measureText(t).width)+28;c.width=w;c.height=fs+22;x.font=fn;
+x.fillStyle='rgba(255,255,255,0.92)';x.fillRect(0,0,w,c.height);x.strokeStyle='rgba(0,0,0,0.3)';x.lineWidth=2;x.strokeRect(1,1,w-2,c.height-2);x.fillStyle='#1d1d1b';x.textBaseline='middle';x.fillText(t,14,c.height/2+2);
+const tx=new THREE.CanvasTexture(c);tx.minFilter=THREE.LinearFilter;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true}));const h=2*(sc||1);s.scale.set(h*w/c.height,h,1);s.renderOrder=10;return s;}
+function lab(g,x,y,z,t,sc){const s=spr(t,sc);s.position.set(x,y,z);g.add(s);}
+const DM=new THREE.LineBasicMaterial({color:0xB03A2E,depthTest:false});
+function seg(g,a,b){const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a[0],a[1],a[2]),new THREE.Vector3(b[0],b[1],b[2])]),DM);l.renderOrder=9;g.add(l);}
+function dl(g,a,b,t,tk,off){seg(g,a,b);tk=tk||[0,1,0];[a,b].forEach(p=>seg(g,[p[0]-tk[0]*.9,p[1]-tk[1]*.9,p[2]-tk[2]*.9],[p[0]+tk[0]*.9,p[1]+tk[1]*.9,p[2]+tk[2]*.9]));off=off||[0,1.8,0];if(t)lab(g,(a[0]+b[0])/2+off[0],(a[1]+b[1])/2+off[1],(a[2]+b[2])/2+off[2],t,.9);}
+const RT=[[6,6,"Bedroom 1 · 12'×11'"],[15,3.5,"Toilet 6'×7'"],[6,21,"Living 12'×19'"],[15,14,'Dining'],[15,24.5,"Kitchen 6'×9'"],[25,8,"Bedroom 2 · 14'×8'6\""],[26,15,"Toilet 6'×5'"],[25,19.2,'Lobby'],[21,27,"Lift 6'×6'"],[28,24,'Stairs'],[44,6,"Bedroom 12'×11'"],[35,3.5,"Toilet 6'×7'"],[44,21,"Living 12'×19'"],[35,14,'Dining'],[35,24.5,"Kitchen 6'×9'"]];
+function floorG(n){const g=new THREE.Group(),y=.75+10*n;SL.forEach(r=>B(g,r[0],r[1],y-.5,y,r[2],r[3],C.slab));
+WT.forEach(w=>W(g,y,w[0],w[1],w[2],w[3],w[4],w[5],col(w[6])));fA(g,y,false);fA(g,y,true);fM(g,y);K(g,y);
+[[-3,0,-3,-2.85,-2.8,-2],[50,53,52.85,53,51,52.8]].forEach(b=>{B(g,b[0],b[1],y-.5,y,1,29,C.slab);B(g,b[2],b[3],y,y+3.5,1,29,'#9CC7E0',.35);B(g,b[2]-.05,b[3]+.05,y+3.5,y+3.65,1,29,'#555');
+[[1.5,5],[25,28.5]].forEach(z=>{B(g,b[4],b[5],y,y+1.2,z[0],z[1],C.wood);B(g,b[4]+.05,b[5]-.05,y+1.2,y+2.2,z[0]+.1,z[1]-.1,C.green);});});
+for(let k=0;k<5;k++)B(g,-1,-.4,y,y+9.5,9.6+k*.6,9.85+k*.6,C.wood);B(g,-3.4,-.2,y-.5,y+9.5,0,1,C.terra);B(g,-3.4,-.2,y-.5,y+9.5,29,30,C.terra);
+const lg=new THREE.Group();RT.forEach(r=>lab(lg,r[0],y+4,r[1],r[2],.6));lab(lg,6,y+7.5,15.5,'Flat A · 2BHK',.9);lab(lg,44,y+7.5,15.5,'Flat B · 1BHK',.9);g.add(lg);g.userData.lab=lg;return g;}
+function car(g,x,z,c){B(g,x,x+14,1.5,3.9,z,z+6,c);B(g,x+3.5,x+10,3.9,5.5,z+.4,z+5.6,'#2C3A47');[[x+2.5,z],[x+11.5,z],[x+2.5,z+6],[x+11.5,z+6]].forEach(p=>{const w=Cy(g,1.1,.6,p[0],1.85,p[1],'#1E1E1E');w.rotation.x=Math.PI/2;});}
+function tree(g,x,z){Cy(g,.35,6,x,3,z,C.dk);const s=new THREE.Mesh(new THREE.SphereGeometry(3,12,10),M('#5F8F45'));s.position.set(x,7.5,z);g.add(s);}
+const g0=new THREE.Group();
+B(g0,-7,53.5,-.3,0,-.5,30.5,'#B9B0A0');B(g0,-30,-7,-.35,-.05,-25,55,'#6E6E6E');B(g0,-18.7,-18.3,-.05,0,-25,55,'#EEEEEE');B(g0,0,50,0,.75,0,30,C.slab);B(g0,-7,0,0,.06,21,30,'#A89884');
+B(g0,-7,53.5,0,5,-.5,0,'#CDBFAD');B(g0,-7,53.5,0,5,30,30.5,'#CDBFAD');B(g0,53,53.5,0,5,0,30,'#CDBFAD');
+[[0,1],[13,24.5],[28.5,30]].forEach(p=>B(g0,-7.3,-6.9,0,5.5,p[0],p[1],'#CDBFAD'));for(let z=1.3;z<13;z+=.75)B(g0,-7.2,-7,0,5,z,z+.12,'#3A3A3A');B(g0,-7.25,-6.95,4.8,5,1,13,'#3A3A3A');for(let z=24.8;z<28.5;z+=.75)B(g0,-7.2,-7,0,5,z,z+.12,'#3A3A3A');
+[0,12,18,32,38,50].forEach(x=>[0,11,22,30].forEach(z=>{const a=Math.min(Math.max(x-.4,0),49.2),b=Math.min(Math.max(z-.65,0),28.7);B(g0,a,a+.8,.75,10.25,b,b+1.3,'#D9D2C6');}));
+car(g0,1.5,1.5,'#B23A3A');car(g0,1.5,13.5,'#E4E4E4');for(let i=0;i<5;i++){B(g0,19+i*2.4,19.7+i*2.4,.75,3.6,5,7.6,'#2F2F2F');B(g0,19+i*2.4,19.7+i*2.4,.75,3.6,8.8,11.4,'#3D4A5C');}
+WG.forEach(w=>W(g0,.75,w[0],w[1],w[2],w[3],w[4],w[5],col(w[6])));fA(g0,.75,true);K(g0,.75);tree(g0,-12,-4);tree(g0,-12,34);tree(g0,-4.5,16);
+const l0=new THREE.Group();[[8.5,4.5,'Car 1'],[8.5,16.5,'Car 2'],[25,8,'Two-wheelers'],[21,15,'Meters'],[28,15,'Pump'],[25,19.2,'Lobby'],[21,27,'Lift'],[44,6,"Bedroom 12'×11'"],[35,3.5,'Toilet'],[44,21,"Living 12'×19'"],[35,14,'Dining'],[35,24.5,'Kitchen'],[-3.5,25.5,'Entry']].forEach(r=>lab(l0,r[0],5,r[1],r[2],.6));lab(l0,44,8.3,15.5,'Flat G · 1BHK',.9);g0.add(l0);g0.userData.lab=l0;
+const gR=new THREE.Group(),yr=50.75;SL.forEach(r=>B(gR,r[0],r[1],yr-.5,yr,r[2],r[3],C.slab));
+const pw=(x1,x2,z1,z2)=>B(gR,x1,x2,yr,yr+3.5,z1,z2,C.wall);pw(0,18,0,.4);pw(32,50,0,.4);pw(0,.4,0,30);pw(49.6,50,0,30);pw(0,18,29.6,30);pw(32,50,29.6,30);pw(18,18.4,0,4);pw(31.6,32,0,4);pw(18,32,3.6,4);pw(12,15,26.6,27);pw(14.6,15,27,30);pw(35,38,26.6,27);pw(35,35.4,27,30);
+B(gR,-3.4,-.2,yr-.5,yr+3.5,0,30,C.terra);B(gR,-3.55,-3.4,yr+.8,yr+2.6,10,20,'#F2E6CC');
+W(gR,yr,18,17.5,32,17.5,E1,[['d',25,28]],C.wall);W(gR,yr,18,17.5,18,30,E1,[],C.wall);W(gR,yr,32,17.5,32,30,E1,[],C.wall);W(gR,yr,18,30,32,30,E1,[],C.wall);B(gR,17.6,32.4,yr+9.5,yr+10,17.1,30.4,C.slab);
+Cy(gR,2.4,4,21,yr+12,26.6,'#2E2E2E');Cy(gR,2.4,4,28.6,yr+12,26.6,'#2E2E2E');
+[[1.5,13],[1.5,28.5],[11.5,13],[11.5,28.5]].forEach(p=>B(gR,p[0]-.3,p[0]+.3,yr,yr+8,p[1]-.3,p[1]+.3,C.wood));for(let z=13;z<=28.5;z+=1.5)B(gR,1.2,11.8,yr+8,yr+8.4,z,z+.5,C.wood);B(gR,2,3.5,yr,yr+1.5,16,26,C.wood);B(gR,5,8,yr,yr+2.4,19,23,C.dk);
+[3,5,7,9].forEach(z=>B(gR,2,11,yr+5,yr+5.06,z,z+.06,'#777'));B(gR,1.8,2.1,yr,yr+5.2,2.8,9.3,'#777');B(gR,10.9,11.2,yr,yr+5.2,2.8,9.3,'#777');
+[1.5,9.5,17.5].forEach(z=>{const p=B(gR,39,49,yr+2,yr+2.2,z,z+6,'#1F3550');p.rotation.x=-.3;B(gR,39.5,48.5,yr,yr+2,z+1.5,z+4.5,'#888',.5);});
+const D=new THREE.Group();
+dl(D,[-8.5,.3,0],[-8.5,.3,30],"30'-0\" plot width",[1,0,0]);dl(D,[-7,.3,-3],[53,.3,-3],"60'-0\" plot depth",[0,0,1]);
+dl(D,[-7,.3,33],[0,.3,33],"7'-0\" front open",[0,0,1]);dl(D,[50,.3,33],[53,.3,33],"3'-0\" rear",[0,0,1],[0,1.8,1.5]);
+dl(D,[0,56,-1.5],[50,56,-1.5],"50'-0\" building depth",[0,0,1]);dl(D,[-3,13.5,31],[0,13.5,31],"3'-0\" balcony",[0,0,1],[-1,1.8,0]);
+const lv=[0,.75,10.75,20.75,30.75,40.75,50.75,54.25];seg(D,[-6,0,-2],[-6,54.25,-2]);lv.forEach(h=>seg(D,[-7,h,-2],[-5,h,-2]));
+[['Stilt 10\'-0"',5.75],["1st floor 10'-0\"",15.75],["2nd floor 10'-0\"",25.75],["3rd floor 10'-0\"",35.75],["4th floor 10'-0\"",45.75],["Parapet 3'-6\"",52.5]].forEach(a=>lab(D,-6,a[1],-7,a[0],.8));
+lab(D,-6,58.5,-2,"Total height 54'-3\" to parapet",.9);lab(D,25,67.5,24,"Mumty roof +60'-9\"",.8);
+scene.add(g0);const groups=[g0];for(let n=1;n<=4;n++){const g=floorG(n);scene.add(g);groups.push(g);}scene.add(gR);groups.push(gR);scene.add(D);
+let th=2.35,ph=1.05,rad=165,dimsOn=true;const tg=new THREE.Vector3(23,26,15);
+function upd(){cam.position.set(tg.x+rad*Math.sin(ph)*Math.cos(th),tg.y+rad*Math.cos(ph),tg.z+rad*Math.sin(ph)*Math.sin(th));cam.lookAt(tg);R3.render(scene,cam);}
+let drag=null;el.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId);el.style.cursor='grabbing';});
+el.addEventListener('pointermove',e=>{if(!drag)return;th+=(e.clientX-drag[0])*.008;ph=Math.min(1.5,Math.max(.15,ph-(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];upd();});
+el.addEventListener('pointerup',()=>{drag=null;el.style.cursor='grab';});el.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(340,Math.max(35,rad*(1+e.deltaY*.001)));upd();},{passive:false});
+const caps={5:'Stilt + 4 floors · 9 flats: 4 × 2BHK at the front and 5 × 1BHK at the rear, including the ground floor. Red lines are dimensions.',0:'Ground: 2 cars, 10 two-wheelers, meter and pump rooms, lobby, lift and stairs, and Flat G (1BHK) at the rear.'};
+const bw=document.getElementById('mbtns'),bs=[];
+function show(L){groups.forEach((g,i)=>{g.visible=i<=L;if(g.userData.lab)g.userData.lab.visible=(i===L&&L<5);});tg.y=L===5?26:10*L+3;rad=L===5?165:92;ph=L===5?1.05:.7;
+document.getElementById('cap3').textContent=caps[L]||('Floor '+L+' with the floors above removed. The road side is on the left. Flat A (2BHK, front): bedroom 1 with its own toilet, living, dining, kitchen on an OTS shaft, bedroom 2 on the court with a walk-in wardrobe and second toilet. Flat B (1BHK, rear). Lift and stair on the south side.');
+bs.forEach(b=>{if(b.dataset.l!=null)b.setAttribute('aria-pressed',b.dataset.l==L?'true':'false');});upd();}
+const mk=(t,fn,l)=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=t;if(l!=null){b.dataset.l=l;b.setAttribute('aria-pressed','false');}b.onclick=fn;bw.appendChild(b);bs.push(b);return b;};
+[['Full building',5],['Floor 4',4],['Floor 3',3],['Floor 2',2],['Floor 1',1],['Ground',0]].forEach(a=>mk(a[0],()=>show(a[1]),a[1]));
+const db=mk('Hide dimensions',()=>{dimsOn=!dimsOn;D.visible=dimsOn;db.textContent=dimsOn?'Hide dimensions':'Show dimensions';upd();});
+window.addEventListener('resize',()=>{Wd=el.clientWidth;H=el.clientHeight;cam.aspect=Wd/H;cam.updateProjectionMatrix();R3.setSize(Wd,H);upd();});
+show(5);})();
+</script>
+
+</body>
+</html>
