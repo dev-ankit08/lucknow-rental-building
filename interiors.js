@@ -310,10 +310,40 @@ function parking(){const pave=std('#ffffff',{map:tex('tile',20,15),color:'#B7B2A
  const sc=['#3E5675','#C26A4A','#2F2F2F','#E7E5E0','#8FA48A'];for(let i=0;i<5;i++){scooter(19.9+i*2.56,4.7,sc[i]);if(i!==2)scooter(19.9+i*2.56,8.6,sc[(i+2)%5]);}
   return {w:39,d:30,c:[11,0,15],r:52,th:-2.45,name:'Stilt parking',cap:'Ground floor: stilt parking, entry path and front yard. Two numbered car bays with wheel stops and an EV charging point, ten two-wheeler bays with a second charger, columns clad in terracotta tile to 4 ft with hazard corner guards, a vertical green wall facing the cars, terracotta tile on the service block, pebbles and plants in the open court, a stone entry path with planters, bollard lights and a bench to the glass lobby door, and at the road a black powder-coated gate and wicket with jaali panels, lit pillars, a name plate, a hedge and a flowering tree.'};}
 
+/* ---------- Room 8: meter room (6×5) and pump room (8×5), plan x 18-32, z 12.5-17.5 ---------- */
+function hpipe(x1,x2,y,z,r,c){const m=cyl(r,r,x2-x1,0,0,0,c||'#9AA3AD');m.rotation.z=Math.PI/2;m.position.set((x1+x2)/2,y,z);return m;}
+function wheel(x,y,z){const t=new THREE.Mesh(new THREE.TorusGeometry(.32,.06,8,20),std('#C0392B'));t.position.set(x,y,z);t.rotation.x=Math.PI/2;G.add(t);}
+function service(){const wc='#EEEBE5',gray='#8C9399',led=c=>std(c,{emissive:c,emissiveIntensity:.8});
+ floor(0,6,0,5,std('#ffffff',{map:tex('marble',2,2),color:'#A7A39C',roughness:.6}));floor(6,14,0,5,std('#ffffff',{map:tex('tile',4,2.5),color:'#B9C3C8',roughness:.9}));
+ const Wn=wallSide('n',14,5,[['v',1.8,4],['v',9,11.5]],wc),Ws=wallSide('s',14,5,[['d',1.5,4],['d',9,11.5]],wc),Ww=wallSide('w',14,5,[],wc),We=wallSide('e',14,5,[],wc);
+ box(5.8,6.2,0,HT,0,5,wc);
+ /* meter room: 9 prepaid meters + common meter, main panel, inverter and batteries, fibre rack */
+ face(Wn,.4,5.4,2.8,7.6,.08,'#D9D6D0');face(Wn,.4,5.4,2.8,7.6,.04,MT.glass,.5);
+ for(let i=0;i<3;i++)for(let j=0;j<4;j++){if(j===3&&i!==1)continue;const x=.8+i*1.6,y=3.1+j*1.1;face(Wn,x,x+1.1,y,y+.85,.3,'#F7F7F5',.08);face(Wn,x+.2,x+.9,y+.45,y+.7,.04,'#20302A',.38);face(Wn,x+.85,x+.97,y+.15,y+.27,.04,led('#3DDC6A'),.38);face(Wn,x+.2,x+.6,y+.12,y+.22,.03,MT.brass,.38);}
+ face(Ww,.5,3.4,1.8,6.6,.7,gray);face(Ww,1.9,2,1.9,6.5,.02,'#5E656A',.7);face(Ww,2.6,2.75,3.8,4.6,.06,'#C0392B',.7);face(Ww,.8,1.4,5.8,6.2,.03,led('#F0C040'),.7);
+ face(Ww,3.9,4.6,4.6,5.3,.03,'#F2C230');face(Ww,4.05,4.45,4.8,5,.04,'#222',.03);
+ for(let k=0;k<2;k++)box(4.3,5.6,0,1.4,.7+k*1.1,1.6+k*1.1,k?'#2E2E2E':'#3A3A3A');[1.15,2.25].forEach(z=>{box(4.6,4.8,1.4,1.5,z-.1,z+.1,'#C0392B');box(5.1,5.3,1.4,1.5,z-.1,z+.1,'#222');});
+ box(5.3,5.8,2.8,4.6,2.8,4.4,'#E8E6E1');box(5.28,5.3,3.9,4.2,3.2,3.8,'#20302A');box(5.28,5.3,3.4,3.5,3.2,3.4,led('#3DDC6A'));
+ box(5.3,5.8,5,6.8,.6,2.2,'#1E1E1E');for(let k=0;k<3;k++)box(5.28,5.3,5.3+k*.45,5.5+k*.45,.75,2.05,k===1?led('#4FA3E0'):'#333');
+ box(0,5.8,8.1,8.25,.05,.9,'#9AA3AD');[1.2,2.8,4.4].forEach(x=>box(x,x+.12,7.6,8.1,.15,.27,'#9AA3AD'));box(.05,.9,8.1,8.25,.9,5,'#9AA3AD');
+ box(1,4.8,0,.03,1.4,3,'#1E1E1E');cyl(.28,.28,1.8,.6,0,4.4,'#C0392B');box(.55,.65,1.8,2.2,4.3,4.5,'#222');
+ /* pump room: twin pumps on a plinth, valves, gauge, pressure tank, filter, starter panel */
+ face(Wn,6.2,14,0,4,.03,MT.tile(4,2));face(We,0,5,0,4,.03,MT.tile(2.5,2));box(6.2,6.24,0,4,0,5,MT.tile(2.5,2));
+ box(7,12.6,0,.5,.5,3,'#A9A49C');
+ [8,10.8].forEach((x,i)=>{box(x-.2,x+1.9,.5,.7,1,2.2,'#3A3A3A');hpipe(x,x+1.3,1.3,1.6,.55,'#2F5D9A');hpipe(x-.15,x+.05,1.3,1.6,.42,'#2A4F80');const c=sph(.55,x+1.6,1.3,1.6,'#7D858A');
+  cyl(.16,.16,6.9,x+1.6,1.6,1.6,'#9AA3AD');wheel(x+1.6,3.6,1.6);const gq=cyl(.22,.22,.08,x+1.6,4.6,1.84,'#F7F7F5');gq.rotation.x=Math.PI/2;gq.position.set(x+1.6,4.6,1.9);
+  box(x+1.4,x+1.8,1.1,1.5,0,1.6,'#9AA3AD');wheel(x+1.6,1.3,.9);});
+ hpipe(9.2,14,8.5,1.6,.18);cyl(.18,.18,1.2,13.6,8.5,1.6,'#9AA3AD');box(7.2,12.6,.5,.5,0,.05,'#9AA3AD');
+ cyl(.9,.9,3.2,13,0,3.9,'#2F5D9A');sph(.9,13,3.2,3.9,'#2F5D9A',1,.5,1);hpipe(12.1,13,1.2,3.9,.12);cyl(.5,.5,3,6.95,0,4.3,'#E8E8E8');sph(.5,6.95,3,4.3,'#E8E8E8',1,.4,1);
+ face(Wn,12.3,13.9,3.4,6.2,.5,gray,.03);face(Wn,12.6,12.85,5.5,5.75,.03,led('#3DDC6A'),.53);face(Wn,13.05,13.3,5.5,5.75,.03,led('#E04A3A'),.53);face(Wn,12.6,13.6,4,4.9,.03,'#5E656A',.53);
+ box(8.2,8.6,0,.03,3.6,4,MT.chrome);cyl(.28,.28,1.8,8.8,0,4.5,'#C0392B');box(8.75,8.85,1.8,2.2,4.4,4.6,'#222');face(We,2.8,3.5,5,5.7,.03,'#F2C230');
+ [[3,'#FFFFFF'],[10.5,'#FFFFFF']].forEach(b=>{face(Wn,b[0]-1.4,b[0]+1.4,8.35,8.55,.25,std('#FFFFFF',{emissive:'#FFF6E6',emissiveIntensity:0}));lamps.push([b[0],7.8,1.2]);});
+ return {w:14,d:5,c:[7,0,2.5],r:22,th:1.35,name:'Meter and pump rooms',cap:'Meter room (6×5, left) and pump room (8×5, right), off the ground lobby. Meter room: prepaid meters for all 9 flats plus a common meter in a glazed cabinet, the 3-phase main panel, inverter and batteries for the lift and common lights, the fibre internet rack, an overhead cable tray, a rubber mat, warning sign and fire extinguisher. Pump room: twin pumps (duty and standby) on a raised plinth with valves and pressure gauges, a pressure tank, a water filter, the pump starter panel, white wall tiles to 4 ft, anti-skid floor with a drain, and high louvred vents in both rooms.'};}
+
 /* ---------- viewer ---------- */
 const hemi=new THREE.HemisphereLight(0xFFF8EE,0x8C7B66,.6);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xFFF1DC,.75);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;const sc=sun.shadow.camera;sc.left=sc.bottom=-20;sc.right=sc.top=20;sc.near=1;sc.far=120;scene.add(sun);scene.add(sun.target);
-let room=null,pts=[],evening=false,info;const rooms={living:living,bed1:bed1,bed2:bed2,bath:bath,lobby0:lobby0,lobby1:lobby1,terrace:terrace,parking:parking};
+let room=null,pts=[],evening=false,info;const rooms={living:living,bed1:bed1,bed2:bed2,bath:bath,lobby0:lobby0,lobby1:lobby1,terrace:terrace,parking:parking,service:service};
 function build(k){if(room)scene.remove(room);walls.length=0;lamps=[];pts.forEach(p=>scene.remove(p));pts=[];room=new THREE.Group();G=room;scene.add(room);info=rooms[k]();if(TH.caps&&TH.caps[k])info.cap=TH.caps[k];
  lamps.forEach(l=>{const p=new THREE.PointLight(0xFFC98A,0,16,2);p.position.set(l[0],l[1]-.3,l[2]);scene.add(p);pts.push(p);});
  const ex=Math.max(20,Math.max(info.w,info.d)*.75);sc.left=sc.bottom=-ex;sc.right=sc.top=ex;sc.far=200;sc.updateProjectionMatrix();sun.position.set(info.c[0]-40,45,info.c[2]+18);sun.target.position.set(info.c[0],0,info.c[2]);tg.set(info.c[0],2.5,info.c[2]);rad=info.r;th=info.th;ph=.95;
@@ -327,10 +357,10 @@ let drag=null;el.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];e
 el.addEventListener('pointermove',e=>{if(!drag)return;th+=(e.clientX-drag[0])*.008;ph=Math.min(1.35,Math.max(.25,ph-(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];upd();});
 el.addEventListener('pointerup',()=>{drag=null;el.style.cursor='grab';});el.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(info.r*1.7,Math.max(8,rad*(1+e.deltaY*.001)));upd();},{passive:false});
 const bw=document.getElementById('ibtns'),fw=document.getElementById('iflat'),bs=[],fs=[];let cur='living';
-[['Living, dining, kitchen','living'],['Bedroom 1','bed1'],['Bedroom 2 / study','bed2'],['Toilet','bath'],['Ground lobby','lobby0'],['Floor landing','lobby1'],['Terrace','terrace'],['Ground parking','parking']].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=a[0];b.dataset.k=a[1];b.setAttribute('aria-pressed','false');
+[['Living, dining, kitchen','living'],['Bedroom 1','bed1'],['Bedroom 2 / study','bed2'],['Toilet','bath'],['Ground lobby','lobby0'],['Floor landing','lobby1'],['Terrace','terrace'],['Ground parking','parking'],['Meter and pump rooms','service']].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=a[0];b.dataset.k=a[1];b.setAttribute('aria-pressed','false');
  b.onclick=()=>{cur=a[1];bs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));build(a[1]);};bw.appendChild(b);bs.push(b);});
-const SETS={a:['living','bed1','bed2','bath'],b:['living','bed1','bath'],c:['lobby0','lobby1'],t:['terrace'],p:['parking']};
-[['Flat A · 2BHK','a'],['Flats B and G · 1BHK','b'],['Lobby and stairs','c'],['Terrace','t'],['Parking and entrance','p']].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=a[0];b.setAttribute('aria-pressed','false');
+const SETS={a:['living','bed1','bed2','bath'],b:['living','bed1','bath'],c:['lobby0','lobby1'],t:['terrace'],p:['parking'],m:['service']};
+[['Flat A · 2BHK','a'],['Flats B and G · 1BHK','b'],['Lobby and stairs','c'],['Terrace','t'],['Parking and entrance','p'],['Meter and pump rooms','m']].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=a[0];b.setAttribute('aria-pressed','false');
  b.onclick=()=>{const set=SETS[a[1]];if(THEMES[a[1]])TH=THEMES[a[1]];fs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
   bs[1].textContent=a[1]==='b'?'Bedroom':'Bedroom 1';bs.forEach(x=>x.hidden=!set.includes(x.dataset.k));if(!set.includes(cur))cur=set[0];bs.find(x=>x.dataset.k===cur).click();};fw.appendChild(b);fs.push(b);});
 const lb=document.createElement('button');lb.type='button';lb.className='tab';lb.textContent='Evening lights';lb.onclick=()=>{evening=!evening;lb.textContent=evening?'Daylight':'Evening lights';light();};bw.appendChild(lb);
