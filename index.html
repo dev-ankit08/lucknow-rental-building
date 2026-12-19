@@ -58,6 +58,19 @@ tr:last-child td{border-bottom:0}
 .check li::before{content:"";width:12px;height:12px;border:1.5px solid var(--ink-2);margin-top:5px}
 .caveat{border-left:3px solid var(--dim);padding:10px 14px;background:var(--sheet);font-size:13.5px;color:var(--ink-2)}
 .mbtns{display:flex;flex-wrap:wrap;gap:6px}
+#iv{width:100%;height:540px;background:linear-gradient(#F7F3EC,#E9E2D6);border:1px solid var(--rule);touch-action:none;cursor:grab}
+@media (max-width:600px){#iv{height:420px}}
+.lead{font-size:15.5px;color:var(--ink-2)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sw div{background:var(--sheet);border:1px solid var(--rule);font-size:12.5px;display:grid}
+.sw i{display:block;height:54px}
+.sw span{padding:7px 10px 8px;line-height:1.35}
+.sw b{display:block;font-weight:500;font-size:13px}
+.sw code{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--sheet);border:1px solid var(--rule);padding:16px 18px;display:grid;gap:8px;align-content:start}
+.card ul{margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:3px}
+.card .lbl{display:block}
 </style>
 </head>
 <body>
@@ -101,6 +114,7 @@ tr:last-child td{border-bottom:0}
     <tr><td>B · 1BHK</td><td>Floors 1–4, rear</td><td class="n">≈ 530 sq ft</td><td class="n">≈ 450 sq ft</td><td>Bedroom 12'×11' with toilet, living 12'×19', dining, kitchen 6'×9', store, 3' balcony</td><td>Couples, working professionals</td></tr>
     <tr><td>G · 1BHK</td><td>Ground, rear</td><td class="n">≈ 530 sq ft</td><td class="n">≈ 450 sq ft</td><td>Same plan as B, raised 9" above the stilt floor</td><td>Older tenants who want no stairs</td></tr>
   </table></div>
+  <p class="note">Owner-provided items (semi-furnished) are listed below. The full interior design, with 3D rooms, colours and furniture, is in the next section.</p>
   <div class="tw"><table>
     <tr><th>Room</th><th>Floor and walls</th><th>Provided (semi-furnished)</th></tr>
     <tr><td>Living</td><td>2'×4' vitrified tiles; one textured or wood-panel feature wall</td><td>TV unit with concealed wiring, fan, LED panel lights, 2 AC points, inverter wiring</td></tr>
@@ -110,6 +124,97 @@ tr:last-child td{border-bottom:0}
     <tr><td>Balconies</td><td>Toughened glass railing 3'-6", planter boxes</td><td>Washing machine point, drying rack, wall light</td></tr>
     <tr><td>Common areas</td><td>Granite stairs, tiled lobby</td><td>Lift, video door phone, CCTV, prepaid meter per flat, fibre internet ducting to every flat</td></tr>
   </table></div>
+</section>
+
+<section id="interiors" aria-labelledby="h-int">
+  <div class="sechead"><h2 id="h-int">Interior design</h2><span class="lbl">Theme · Awadhi modern</span></div>
+  <p class="lead">Warm, light and easy to keep. Ivory walls and marble-look floors keep the flats bright. Teak wood, cane, brass and hand-made textures bring warmth. Lucknow touches appear in small doses: a jaali screen at the entry, chikankari-motif wallpaper behind the bed, terracotta lime plaster and arched niches. Everything fixed is durable and tenant-proof; the loose furniture is optional for furnished letting.</p>
+
+  <h3>3D rooms</h3>
+  <div id="iv" role="img" aria-label="3D view of the selected room, furnished"></div>
+  <div class="mbtns" id="ibtns"></div>
+  <p class="note" id="icap"></p>
+  <p class="note">Drag to look around, scroll to zoom. Walls facing you hide themselves so you can see in. Try “Evening lights” for the warm cove and pendant lighting. Furnished plan: sheet A-06 in the drawings above.</p>
+
+  <h3>Colours and materials</h3>
+  <div class="sw">
+    <div><i style="background:#F4EEE3"></i><span><b>Ivory</b>All walls, false ceiling<br><code>Asian Paints “Ivory Mist” or similar</code></span></div>
+    <div><i style="background:#EDEAE4"></i><span><b>Marble-look tile</b>Living, dining · 2'×4' matt<br><code>Floor</code></span></div>
+    <div><i style="background:#9A6A42"></i><span><b>Teak</b>Fluted panels, doors, tables<br><code>Veneer or teak laminate</code></span></div>
+    <div><i style="background:#5E4330"></i><span><b>Walnut</b>Frames, bed bases, consoles<br><code>Laminate</code></span></div>
+    <div><i style="background:#C26A4A"></i><span><b>Terracotta</b>Living accent wall, cushions<br><code>Lime plaster or texture paint</code></span></div>
+    <div><i style="background:#8FA48A"></i><span><b>Sage</b>Kitchen shutters, bedroom 2<br><code>Matt acrylic laminate</code></span></div>
+    <div><i style="background:#3E5675"></i><span><b>Indigo</b>Bedding, cushions, study chair<br><code>Cotton, linen</code></span></div>
+    <div><i style="background:#C9A15B"></i><span><b>Brushed brass</b>Handles, mirrors, lights<br><code>PVD-coated hardware</code></span></div>
+    <div><i style="background:#D2B485"></i><span><b>Cane</b>Wardrobe shutters, chairs, pendants<br><code>Natural rattan mesh</code></span></div>
+  </div>
+
+  <h3>Room by room · Flat A (2BHK)</h3>
+  <div class="cards">
+    <div class="card"><span class="lbl">Living 12'×19'</span><ul>
+      <li>TV wall: fluted teak panel full height, floating walnut console with brass trim, concealed wiring</li>
+      <li>Accent wall: terracotta lime plaster with two framed prints</li>
+      <li>3-seater linen sofa with its back to window W2, two cane accent chairs, round teak coffee table, hand-tufted rug</li>
+      <li>Reading corner by the balcony door: low walnut bookshelf, two terracotta cane chairs</li>
+      <li>Lights: 1'-6" false-ceiling band with warm 3000 K LED cove, white globe pendant, brass floor lamp, wooden ceiling fan</li>
+    </ul></div>
+    <div class="card"><span class="lbl">Entry and dining 6'×10'</span><ul>
+      <li>Teak jaali screen (CNC MDF, 7'-6" high) between entry and living</li>
+      <li>Shoe cabinet with brass top strip and round brass mirror</li>
+      <li>4-seat round teak table on pedestal, sage upholstered chairs</li>
+      <li>Woven cane pendant over the table</li>
+    </ul></div>
+    <div class="card"><span class="lbl">Kitchen 6'×9'</span><ul>
+      <li>L-shaped modular kitchen, sage matt shaker shutters, brass pulls</li>
+      <li>White quartz top, sage zellige-look tiles from counter to upper cabinets</li>
+      <li>Sink under the OTS window, hob with charcoal chimney, tall fridge niche</li>
+      <li>Two brass cone pendants, under-cabinet LED strip</li>
+    </ul></div>
+    <div class="card"><span class="lbl">Bedroom 1 12'×11'</span><ul>
+      <li>Bed wall: chikankari-motif wallpaper behind a fluted teak panel, upholstered linen headboard</li>
+      <li>Queen bed (5'×6'-6") in walnut, indigo bedding, cane-top bench at the foot</li>
+      <li>Hanging globe pendants over both side tables</li>
+      <li>Wardrobe: sand laminate with cane shutters and brass pulls, loft above</li>
+      <li>Dresser with round brass mirror, reading chair, sheer + blackout curtains</li>
+    </ul></div>
+    <div class="card"><span class="lbl">Bedroom 2 / study 14'×8'6"</span><ul>
+      <li>Sage walls, arched headboard niche in a deeper sage</li>
+      <li>Teak bed, terracotta throw, cane pendant</li>
+      <li>Wall-mounted study desk with open shelves and cork pinboard, indigo chair</li>
+      <li>Walk-in wardrobe through the rear door, with open hanging and shelves</li>
+    </ul></div>
+    <div class="card"><span class="lbl">Toilets 6'×7' and 6'×5'</span><ul>
+      <li>Sage zellige-look tiles in the shower and WC wall, marble-look tiles elsewhere, to 7'</li>
+      <li>Glass shower partition, rain shower, tiled niche</li>
+      <li>Wall-hung WC, teak vanity with vessel basin, round brass mirror</li>
+      <li>Anti-skid floor, exhaust fan, geyser above the false ceiling</li>
+    </ul></div>
+    <div class="card"><span class="lbl">Balcony 3' deep</span><ul>
+      <li>Wood-look deck tiles, toughened glass railing</li>
+      <li>Planter boxes at both ends, cane hanging swing (jhoola)</li>
+      <li>Washing machine point and ceiling drying rack at the far end</li>
+    </ul></div>
+    <div class="card"><span class="lbl">Flats B and G (1BHK)</span><ul>
+      <li>Same plan, mirrored: living, dining, kitchen, bedroom and toilet as in Flat A</li>
+      <li>Second palette so the building does not feel repetitive: indigo accent wall instead of terracotta, cane-and-oak instead of teak, white kitchen with terracotta tiles</li>
+      <li>Store room fitted with shelves for a home office or pantry</li>
+      <li>Flat G: grab bars in the toilet and no level changes inside, for older tenants</li>
+    </ul></div>
+    <div class="card"><span class="lbl">Lobby and stairs</span><ul>
+      <li>Terracotta tile cladding on the lift wall, brass flat numbers</li>
+      <li>Jaali-pattern backlit panel at the ground lobby, planters by the entry</li>
+      <li>Granite stairs, motion-sensor lights, letter boxes for all 9 flats</li>
+    </ul></div>
+  </div>
+
+  <h3>Interior budget (approx.)</h3>
+  <div class="tw"><table>
+    <tr><th>Package</th><th>What it covers</th><th>2BHK</th><th>1BHK</th></tr>
+    <tr><td>Semi-furnished (owner fixtures)</td><td>Wardrobes, modular kitchen, TV wall, false ceiling and lights, fans, curtain tracks, toilet fittings, wallpaper and accent walls</td><td class="n">₹1.8 lakh</td><td class="n">₹1.3 lakh</td></tr>
+    <tr><td>Fully furnished (add-on)</td><td>Beds and mattresses, sofa, dining set, chairs, rugs, curtains, pendants, decor, plants</td><td class="n">+ ₹2.2 lakh</td><td class="n">+ ₹1.5 lakh</td></tr>
+    <tr><td>Appliances (optional)</td><td>Split ACs, fridge, washing machine, RO, geysers, chimney and hob, TV</td><td class="n">+ ₹2.5 lakh</td><td class="n">+ ₹1.8 lakh</td></tr>
+  </table></div>
+  <p class="note">The semi-furnished figure matches the ₹1.5 lakh per-flat average in the calculator below. Fully furnished flats in these areas usually let for about 20–30% more rent.</p>
 </section>
 
 <section aria-labelledby="h-money">
@@ -198,6 +303,7 @@ tr:last-child td{border-bottom:0}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="interiors.js"></script>
 <script>
 /* ---------- 2D drawing sheets ---------- */
 const NS='http://www.w3.org/2000/svg';let G,S,X,Y;
@@ -312,7 +418,19 @@ T(X(6),Y(5.5),'Stilt parking',{fs:11});T(X(44),Y(5.5),'Living',{fs:11});T(X(21),
 [[-6,"-6'-0\" Footing base"],[.75,"+0'-9\" Stilt FFL"],[10.75,"+10'-9\" 1st FFL"],[20.75,"+20'-9\" 2nd FFL"],[30.75,"+30'-9\" 3rd FFL"],[40.75,"+40'-9\" 4th FFL"],[50.75,"+50'-9\" Terrace"],[60.75,"+60'-9\" Mumty roof"]].forEach(m=>{const y=Y(m[0]),x0=X(53)+8;L(x0,y,x0+18,y,{w:.5});E('polygon',{points:(x0+6)+','+y+' '+(x0+2)+','+(y-6)+' '+(x0+10)+','+(y-6),fill:P});T(x0+22,y,m[1],{a:'start',fs:11,c:P});});
 dV([-6,0,.75,10.75,20.75,30.75,40.75,50.75,54.25,60.75],96,-1);dH([-7,0,12,18,24,32,38,50,53],590);
 title(622,'A-05','Section A-A (cut 25\'-0" from north wall, looking south)',["RCC frame · slabs 5\" · beams 9\"×18\" · floor to floor 10'-0\" · dog-leg stair, 16 risers of 7½\", treads 10\"","Isolated footings ≈ 5'×5' at 6'-0\" depth (confirm by soil test) · lift pit 5'-0\" · parapet 3'-6\""]);}
-const sheets=[['a-01','A-01 Ground',A01],['a-02','A-02 Typical floor',A02],['a-03','A-03 Terrace',A03],['a-04','A-04 Elevation',A04],['a-05','A-05 Section A-A',A05]];
+function furn(mir,full){const fx=x=>mir?50-x:x,o={s:Sc,w:.5,f:Mu,op:.16};
+const r=(x1,x2,z1,z2,t,oo)=>{RB(Math.min(fx(x1),fx(x2)),Math.max(fx(x1),fx(x2)),z1,z2,oo||o);if(t)T(X(fx((x1+x2)/2)),Y((z1+z2)/2),t,{fs:11,c:P});};
+const c=(x,z,rr,t)=>{E('circle',{cx:X(fx(x)),cy:Y(z),r:rr*S,fill:'var(--muted)','fill-opacity':.16,stroke:Sc,'stroke-width':.5});if(t)T(X(fx(x)),Y(z),t,{fs:11,c:P});};
+r(3,8,.6,7.2);r(1.5,2.8,.6,1.9);r(8.2,9.5,.6,1.9);r(.4,7.8,9,11);r(10.4,12,.6,3.6);r(3.6,7.4,7.6,8.7);
+r(.5,3.6,21.8,29.6,'Sofa');c(6.3,25.7,1.5);r(10.4,11.6,22.4,28.6,'TV');c(8.8,22.6,.9);c(8.8,28.8,.9);r(.4,7.6,11.1,12.2);c(4.8,15.4,.8);c(7.6,15.4,.8);
+c(15,15.4,1.9);[[15,13.6],[16.8,15.4],[15,17.2],[13.2,15.4]].forEach(p=>c(p[0],p[1],.55));RB(Math.min(fx(11.9),fx(12.1)),Math.max(fx(11.9),fx(12.1)),16.8,20.6,{f:'#9A6A42',op:.8});r(12.2,14,19.7,20.8);
+r(16,17.8,21.2,30,'',{s:Sc,w:.5,f:'#8FA48A',op:.35});r(12.2,15,25.2,26.8,'',{s:Sc,w:.5,f:'#8FA48A',op:.35});r(12.2,14.2,21.3,23.2);r(15,18,0,3.2,'',{s:Sc,w:.5,d:'3 2'});
+if(full){r(26.2,31.9,5.6,10.9);r(18,20,4.5,9.5);c(20.6,7,.7);r(29.2,31.7,13,17.2,'',{s:Sc,w:.5,d:'3 2'});r(-2.8,-1.3,1.5,4.5);r(-2.8,-1.3,25,29.4);c(-1.5,16,.9);}}
+function A06(){sheet(500,'A-06 Furnished plan');S=9;X=x=>122+x*S;Y=z=>120+z*S;
+RB(-3,0,1,29,{s:P,w:.8});RB(50,53,1,29,{s:P,w:.8});furn(false,true);furn(true,false);cols();unitA();unitB('');stair();lift();
+dH([0,12,18,32,38,50],96);bubs(418);north(642,48);
+title(452,'A-06','Furnished plan · typical floor (interior layout)',["Flat A 2BHK on the left, Flat B 1BHK on the right (mirrored) · shaded = loose furniture, green = modular kitchen","Teak jaali screen at the Flat A entry · dashed = shower zones and walk-in wardrobe · see the Interior design section for finishes"]);}
+const sheets=[['a-01','A-01 Ground',A01],['a-02','A-02 Typical floor',A02],['a-03','A-03 Terrace',A03],['a-04','A-04 Elevation',A04],['a-05','A-05 Section A-A',A05],['a-06','A-06 Furnished plan',A06]];
 const nav=document.getElementById('sheetTabs');
 function openSheet(id){const s=sheets.find(x=>x[0]===id)||sheets[1];[...nav.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===s[0]?'true':'false'));s[2]();}
 sheets.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=s[1];b.dataset.id=s[0];b.setAttribute('aria-pressed','false');b.onclick=()=>{openSheet(s[0]);try{history.replaceState(null,'','#'+s[0]);}catch(e){}};nav.appendChild(b);});
