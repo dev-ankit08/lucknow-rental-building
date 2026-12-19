@@ -195,10 +195,42 @@ function bath(){const wc='#EAE5DC';floor(0,6,0,7,std('#ffffff',{map:tex('tile',3
  ceilLight(3,3.5,7.2,'globe');
  return {w:6,d:7,c:[3,0,3.5],r:15,th:2.4,name:'Toilet',cap:'Toilet (6×7). Sage zellige-look tiles in the shower and behind the WC, marble-look tiles elsewhere, glass shower partition with rain shower and niche, wall-hung WC, teak vanity with vessel basin, round brass mirror and towel rail.'};}
 
+/* ---------- Room 5: lobby and stairs (core, plan x 18-32, z 17.5-30) ---------- */
+function rail(x,z1,y1,z2,y2,m){const L=Math.hypot(z2-z1,y2-y1),r=box(x-.09,x+.09,-.07,.07,-L/2,L/2,m||MT.teak());r.position.set(x,(y1+y2)/2,(z1+z2)/2);r.rotation.x=-Math.atan2(y2-y1,z2-z1);}
+function wlamp(x1,x2,y,z1,z2){box(x1,x2,y,y+.6,z1,z2,std('#FFF3DF',{emissive:'#FFD08A',emissiveIntensity:0}));lamps.push([(x1+x2)/2,y+.6,(z1+z2)/2]);}
+function plate(W,a,t){face(W,a,a+.7,5.2,5.9,.04,MT.brass);}
+function lobby(ground){const wc=P.ivory,gran=std('#ffffff',{map:tex('marble',1,1),color:'#A39B92',roughness:.35});
+ floor(0,14,0,6.5,MT.marble(3.5,1.6));floor(0,6,6.5,12.5,'#9AA3AD');floor(6,14,3.5,12.5,gran);
+ [[.4,.6],[13.4,13.6]].forEach(x=>box(x[0],x[1],0,.01,.4,3.1,P.terra));box(.4,13.6,0,.01,.4,.6,P.terra);box(.4,13.6,0,.01,2.9,3.1,P.terra);
+ const Wn=wallSide('n',14,12.5,ground?[['d',1.5,4],['d',9,11.5]]:[],wc),Ww=wallSide('w',14,12.5,ground?[['sd',3.5,6.5]]:[['d',.25,3.25]],wc),We=wallSide('e',14,12.5,[['d',.25,3.25]],wc),Ws=wallSide('s',14,12.5,[],wc);
+ /* lift wall in terracotta tile, steel doors, brass indicator */box(0,6,0,HT,6.5,6.9,wc);box(0,6,0,HT,12.1,12.5,'#B9B2A8');box(.0,.4,0,HT,6.9,12.1,'#B9B2A8');box(5.6,6.25,0,HT,6.5,12.5,wc);
+ box(0,1.5,0,8.7,6.42,6.5,MT.zellT(2,12));box(4.5,6,0,8.7,6.42,6.5,MT.zellT(2,12));box(1.5,4.5,7,8.7,6.42,6.5,MT.zellT(4,2.5));
+ box(1.5,2.98,0,7,6.44,6.5,MT.chrome);box(3.02,4.5,0,7,6.44,6.5,MT.chrome);box(1.3,4.7,7,7.15,6.36,6.5,MT.brass);box(2.5,3.5,7.4,7.9,6.36,6.42,'#1E1E1E');box(4.8,5.1,3.6,4.4,6.36,6.42,MT.brass);
+ /* stairs: granite treads, glass balustrade, teak handrail */
+ for(let i=0;i<8;i++){const t=(i+1)*.625;box(10.25,14,0,t,3.5+i*.729,3.5+(i+1)*.729,gran);box(10.25,14,t-.03,t+.02,3.5+i*.729,3.5+i*.729+.12,P.char);
+  const t2=5+(i+1)*.625;box(6.1,9.75,t2-.9,t2,9.33-(i+1)*.729,9.33-i*.729,gran);box(6.1,9.75,t2-.03,t2+.02,9.33-i*.729-.12,9.33-i*.729,P.char);
+  box(10.2,10.26,t,t+3,3.5+i*.729,3.5+(i+1)*.729,MT.glass).castShadow=false;box(9.74,9.8,t2,Math.min(t2+3,9.4),9.33-(i+1)*.729,9.33-i*.729,MT.glass).castShadow=false;}
+ box(6,14,4.4,5,9.33,12.5,gran);box(9.75,10.25,0,5,3.5,9.33,wc);rail(10.23,3.5,3,9.33,8);rail(9.77,9.33,8,7.7,9.4);
+ face(Ws,6.3,13.7,0,.4,.05,P.walnut);wlamp(13.6,13.95,6.6,7,7.8);wlamp(13.6,13.95,2.4,5,5.8);
+ /* 9 flat numbers and lamps by doors */
+ if(ground){/* backlit jaali, letter boxes, bench, planters */
+  face(Ww,.3,3.2,.5,8.4,.1,std('#FFE9C4',{emissive:'#FFC877',emissiveIntensity:0}));face(Ww,.15,3.35,.35,8.55,.12,MT.jaali(),.1);lamps.push([.6,4.5,1.75]);
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){face(Wn,5.2+i*1.05,6.15+i*1.05,3.2+j*.8,3.9+j*.8,.5,P.walnut);face(Wn,5.3+i*1.05,6.05+i*1.05,3.45+j*.8,3.55+j*.8,.04,MT.brass,.5);}
+  box(5.2,8.4,1.3,1.5,.4,1.6,MT.teak());[5.5,8.1].forEach(x=>box(x-.12,x+.12,0,1.3,.5,1.5,P.walnut));plant(5.1,5.8,.7);
+  plate(We,3.4);box(13.2,13.6,0,.03,.6,2.9,std('#ffffff',{map:tex('rug2',1,2)}));plant(13.2,4.2,.5,P.ivory);
+ }else{/* landing: Flat A and B doors with brass numbers, console, art */
+  plate(Ww,3.4);plate(We,3.4);face(Ww,3.6,6.5,0,8.7,.03,std(P.terra,{roughness:.95}));frame(Ww,4.2,5.9,3.5,6.5,'art2');
+  face(Wn,4.5,9.5,2.5,2.65,1.2,MT.teak());face(Wn,5,9,0,2.5,1,P.walnut);G=Wn.g;const mr=cyl(1.1,1.1,.05,7,5,.08,MT.brass);mr.rotation.x=Math.PI/2;mr.position.set(7,4.6,.06);G=room;
+  plant(3.2,.9,.6);plant(12.8,.9,.6,P.indigo);box(.6,3.2,0,.03,.5,3,std('#ffffff',{map:tex('rug2',1,2)}));box(10.8,13.4,0,.03,.5,3,std('#ffffff',{map:tex('rug2',1,2)}));}
+ ceilLight(3,2,6.8,'cone');ceilLight(10,1.8,6.8,'globe');
+ return ground?{w:14,d:12.5,c:[7,0,6],r:30,th:-1.75,name:'Ground lobby',cap:'Ground-floor lobby and stairs. Entry through a glass door beside a backlit teak jaali panel, terracotta-tile cladding around the lift with brass trim, letter boxes for all 9 flats over a teak bench, marble-look floor with a terracotta inlay border, granite stairs with a glass balustrade and teak handrail, and motion-sensor wall lights. Meter and pump rooms open off the back wall; Flat G\u2019s door is on the right.'}
+  :{w:14,d:12.5,c:[7,0,6],r:30,th:-1.75,name:'Floor landing',cap:'Typical floor landing (floors 1 to 4). Flat A\u2019s door on the left and Flat B\u2019s on the right, each with a brass flat number, terracotta accent wall with a framed print, teak console with a round brass mirror, planters and runner rugs, the terracotta-clad lift wall and the same granite and glass stairs.'};}
+const lobby0=()=>lobby(true),lobby1=()=>lobby(false);
+
 /* ---------- viewer ---------- */
 const hemi=new THREE.HemisphereLight(0xFFF8EE,0x8C7B66,.6);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xFFF1DC,.75);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;const sc=sun.shadow.camera;sc.left=sc.bottom=-20;sc.right=sc.top=20;sc.near=1;sc.far=120;scene.add(sun);scene.add(sun.target);
-let room=null,pts=[],evening=false,info;const rooms={living:living,bed1:bed1,bed2:bed2,bath:bath};
+let room=null,pts=[],evening=false,info;const rooms={living:living,bed1:bed1,bed2:bed2,bath:bath,lobby0:lobby0,lobby1:lobby1};
 function build(k){if(room)scene.remove(room);walls.length=0;lamps=[];pts.forEach(p=>scene.remove(p));pts=[];room=new THREE.Group();G=room;scene.add(room);info=rooms[k]();if(TH.caps&&TH.caps[k])info.cap=TH.caps[k];
  lamps.forEach(l=>{const p=new THREE.PointLight(0xFFC98A,0,16,2);p.position.set(l[0],l[1]-.3,l[2]);scene.add(p);pts.push(p);});
  sun.position.set(info.c[0]-40,45,info.c[2]+18);sun.target.position.set(info.c[0],0,info.c[2]);tg.set(info.c[0],2.5,info.c[2]);rad=info.r;th=info.th;ph=.95;
@@ -212,11 +244,12 @@ let drag=null;el.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];e
 el.addEventListener('pointermove',e=>{if(!drag)return;th+=(e.clientX-drag[0])*.008;ph=Math.min(1.35,Math.max(.25,ph-(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];upd();});
 el.addEventListener('pointerup',()=>{drag=null;el.style.cursor='grab';});el.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(60,Math.max(8,rad*(1+e.deltaY*.001)));upd();},{passive:false});
 const bw=document.getElementById('ibtns'),fw=document.getElementById('iflat'),bs=[],fs=[];let cur='living';
-[['Living, dining, kitchen','living'],['Bedroom 1','bed1'],['Bedroom 2 / study','bed2'],['Toilet','bath']].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=a[0];b.dataset.k=a[1];b.setAttribute('aria-pressed','false');
+[['Living, dining, kitchen','living'],['Bedroom 1','bed1'],['Bedroom 2 / study','bed2'],['Toilet','bath'],['Ground lobby','lobby0'],['Floor landing','lobby1']].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=a[0];b.dataset.k=a[1];b.setAttribute('aria-pressed','false');
  b.onclick=()=>{cur=a[1];bs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));build(a[1]);};bw.appendChild(b);bs.push(b);});
-[['Flat A · 2BHK','a'],['Flats B and G · 1BHK','b']].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=a[0];b.setAttribute('aria-pressed','false');
- b.onclick=()=>{TH=THEMES[a[1]];fs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));const one=a[1]==='b';
-  bs[1].textContent=one?'Bedroom':'Bedroom 1';bs[2].hidden=one;if(one&&cur==='bed2')cur='living';bs.find(x=>x.dataset.k===cur).click();};fw.appendChild(b);fs.push(b);});
+const SETS={a:['living','bed1','bed2','bath'],b:['living','bed1','bath'],c:['lobby0','lobby1']};
+[['Flat A · 2BHK','a'],['Flats B and G · 1BHK','b'],['Lobby and stairs','c']].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=a[0];b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{const set=SETS[a[1]];if(a[1]!=='c')TH=THEMES[a[1]];fs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  bs[1].textContent=a[1]==='b'?'Bedroom':'Bedroom 1';bs.forEach(x=>x.hidden=!set.includes(x.dataset.k));if(!set.includes(cur))cur=set[0];bs.find(x=>x.dataset.k===cur).click();};fw.appendChild(b);fs.push(b);});
 const lb=document.createElement('button');lb.type='button';lb.className='tab';lb.textContent='Evening lights';lb.onclick=()=>{evening=!evening;lb.textContent=evening?'Daylight':'Evening lights';light();};bw.appendChild(lb);
 window.addEventListener('resize',()=>{Wd=el.clientWidth;H=el.clientHeight;cam.aspect=Wd/H;cam.updateProjectionMatrix();R.setSize(Wd,H);upd();});
 fs[0].click();
