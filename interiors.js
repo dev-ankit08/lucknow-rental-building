@@ -366,15 +366,40 @@ function mumty(){const wc=P.ivory,gran=std('#ffffff',{map:tex('marble',1,1),colo
  cyl(.28,.28,1.8,5.3,0,1.2,'#C0392B');box(5.25,5.35,1.8,2.2,1.1,1.3,'#222');box(.6,5.6,0,.02,.6,2.8,'#1E1E1E');plant(9.5,1,.55,P.terra);
  face(Wn,0,14,0,.35,.04,P.walnut);face(Ww,0,6.5,0,.35,.04,P.walnut);
  ceilLight(4,2,7,'globe');face(We,4,4.6,6.2,6.8,.25,std('#FFF3DF',{emissive:'#FFD08A',emissiveIntensity:0}));lamps.push([13.6,6.5,4.3]);
- return {w:14,d:12.5,c:[7,-1,5.5],r:32,th:.5,name:'Mumty',cap:'Mumty, the stair room on the terrace. The last flight arrives from the 4th floor through a glass-railed stairwell with a teak handrail. Inside: the overrun of the machine-room-less lift with its controller cabinet, down-take pipes from the two roof tanks feeding a header with a labelled valve for each of the 9 flats plus a common line, the solar inverter and DC box, a utility cabinet for terrace and garden tools, a hose reel, a steel ladder to a locked hatch for the tank roof, a fire extinguisher, a high vent and a window over the stairwell. The teak door opens onto the terrace.'};}
+ return {w:14,d:12.5,c:[7,0,5.5],r:32,th:.5,name:'Mumty',cap:'Mumty, the stair room on the terrace. The last flight arrives from the 4th floor through a glass-railed stairwell with a teak handrail. Inside: the overrun of the machine-room-less lift with its controller cabinet, down-take pipes from the two roof tanks feeding a header with a labelled valve for each of the 9 flats plus a common line, the solar inverter and DC box, a utility cabinet for terrace and garden tools, a hose reel, a steel ladder to a locked hatch for the tank roof, a fire extinguisher, a high vent and a window over the stairwell. The teak door opens onto the terrace.'};}
+
+/* ---------- Room 10: walk-in wardrobe off bedroom 2 (3×5, plan x 29-32, z 12.5-17.5) ---------- */
+function walkin(){const wc=P.ivory,carc=std('#ffffff',{map:tex('wood',.3,.3),color:'#FFF4E2',roughness:.6}),strip=()=>std('#FFF3DF',{emissive:'#FFD08A',emissiveIntensity:0});
+ floor(0,3,0,5,MT.woodFloor(.8,1.2));box(1.15,2.85,0,.02,.3,4.2,std('#ffffff',{map:tex('rug2',1,2)}));
+ const Wn=wallSide('n',3,5,[['d',.5,2.5]],wc),Ws=wallSide('s',3,5,[],wc),Ww=wallSide('w',3,5,[],wc),We=wallSide('e',3,5,[],wc);
+ /* back wall: double hanging, loft with suitcases, LED strips */
+ box(0,3,0,.3,3.2,5,P.walnut);box(0,.08,0,8.6,3.2,5,carc);box(2.92,3,0,8.6,3.2,5,carc);box(0,3,8.3,8.4,3.2,5,carc);box(0,3,4.3,4.4,3.2,5,carc);
+ box(.05,2.95,4.3,4.32,3.25,3.3,strip());box(.05,2.95,8.28,8.3,3.25,3.3,strip());
+ [[3.9],[7.9]].forEach(y=>box(.08,2.92,y[0],y[0]+.07,4.05,4.12,MT.brass));
+ const cl=['#F2EFE8',P.indigo,'#EFE8DC',P.terra,P.sage,'#F7F5F0',P.char,'#D2A54E','#E9E2D6',P.indigo];
+ cl.forEach((c,i)=>{const x=.2+i*.27;box(x,x+.05,1.3+(i%3)*.3,3.85,3.4,4.8,c);box(x-.01,x+.06,3.75,3.9,3.9,4.25,'#B9B2A8');});
+ cl.slice(0,8).forEach((c,i)=>{const x=.25+i*.33;box(x,x+.06,5.2+(i%2)*.4,7.85,3.45,4.75,cl[(i+3)%10]);box(x-.01,x+.07,7.75,7.9,3.9,4.25,'#B9B2A8');});
+ box(.3,1.6,8.4,9.3,3.4,4.9,P.terra);box(1.7,2.8,8.4,9.1,3.4,4.9,P.indigo);box(.8,1.1,9.3,9.36,3.9,4.4,P.char);
+ /* side wall: drawers, shoe racks, open shelves with folded stacks */
+ box(0,.08,0,8.6,.3,3.2,carc);box(0,1.1,0,8.6,.3,.38,carc);box(0,1.1,0,2.3,.3,3.2,carc);
+ for(let k=0;k<3;k++){box(1.1,1.12,.1+k*.72,.78+k*.72,.35,3.15,std('#E9DCC8'));box(1.12,1.15,.4+k*.72,.48+k*.72,1.45,2.05,MT.brass);}
+ [2.3,2.9,3.5].forEach((y,i)=>{box(.08,1.1,y,y+.05,.3,3.2,carc);for(let z=.45;z<3;z+=.55)box(.35+(i%2)*.1,.95,y+.05,y+.4,z,z+.4,[P.walnut,'#2A2A2A','#C79A6E',P.terra][(Math.round(z*10)+i)%4]);});
+ [4.4,5.5,6.6,7.6].forEach((y,i)=>{box(.08,1.1,y,y+.06,.3,3.2,carc);box(1.06,1.1,y-.06,y,.32,3.18,strip());for(let z=.45;z<3;z+=.85){const n=3+((i+Math.round(z))%3);for(let k=0;k<n;k++)box(.2,1,y+.06+k*.14,y+.19+k*.14,z,z+.7,cl[(k+i*2+Math.round(z*3))%10]);}});
+ box(.08,1.1,8.6,8.65,.3,3.2,carc);box(.2,1,7.7,8.2,.5,1.4,MT.cane());box(.2,1,7.7,8.2,1.7,2.6,MT.cane());
+ /* opposite wall: chikankari wallpaper, full-length brass mirror, hooks with bags, cane laundry basket */
+ face(We,.2,5,0,8.6,.02,MT.chikan(1,3));face(We,.45,2.7,.6,7,.08,MT.brass,.02);face(We,.55,2.6,.7,6.9,.03,std('#D3DEE3',{metalness:.25,roughness:.08}),.1);
+ [3.2,3.7].forEach(z=>{face(We,z,z+.08,6,6.3,.25,MT.brass,.02);});face(We,3.05,3.45,4.4,5.8,.3,P.terra,.02);face(We,3.55,3.95,4.7,5.9,.25,'#C79A6E',.02);
+ cyl(.45,.38,1.6,2.35,0,.75,MT.cane());cyl(.46,.46,.06,2.35,1.6,.75,P.walnut);
+ ceilLight(1.6,2.2,7.2,'cone');
+ return {w:3,d:5,c:[1.5,4,2.5],r:18,th:-.95,name:'Walk-in wardrobe',cap:'Walk-in wardrobe (3×5) off bedroom 2 in Flat A. Oak carcass with double hanging and a loft for suitcases on the back wall, drawers, shoe racks and open shelves for folded clothes on one side, a full-length brass-framed mirror on chikankari-motif wallpaper with bag hooks on the other, warm LED strips under the shelves, a cane laundry basket and a brass cone pendant.'};}
 
 /* ---------- viewer ---------- */
 const hemi=new THREE.HemisphereLight(0xFFF8EE,0x8C7B66,.6);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xFFF1DC,.75);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;const sc=sun.shadow.camera;sc.left=sc.bottom=-20;sc.right=sc.top=20;sc.near=1;sc.far=120;scene.add(sun);scene.add(sun.target);
-let room=null,pts=[],evening=false,info;const rooms={living:living,bed1:bed1,bed2:bed2,bath:bath,lobby0:lobby0,lobby1:lobby1,terrace:terrace,parking:parking,service:service,mumty:mumty};
+let room=null,pts=[],evening=false,info;const rooms={living:living,bed1:bed1,bed2:bed2,bath:bath,lobby0:lobby0,lobby1:lobby1,terrace:terrace,parking:parking,service:service,mumty:mumty,walkin:walkin};
 function build(k){if(room)scene.remove(room);walls.length=0;lamps=[];pts.forEach(p=>scene.remove(p));pts=[];room=new THREE.Group();G=room;scene.add(room);info=rooms[k]();if(TH.caps&&TH.caps[k])info.cap=TH.caps[k];
  lamps.forEach(l=>{const p=new THREE.PointLight(0xFFC98A,0,16,2);p.position.set(l[0],l[1]-.3,l[2]);scene.add(p);pts.push(p);});
- const ex=Math.max(20,Math.max(info.w,info.d)*.75);sc.left=sc.bottom=-ex;sc.right=sc.top=ex;sc.far=200;sc.updateProjectionMatrix();sun.position.set(info.c[0]-40,45,info.c[2]+18);sun.target.position.set(info.c[0],0,info.c[2]);tg.set(info.c[0],2.5,info.c[2]);rad=info.r;th=info.th;ph=.95;
+ const ex=Math.max(20,Math.max(info.w,info.d)*.75);sc.left=sc.bottom=-ex;sc.right=sc.top=ex;sc.far=200;sc.updateProjectionMatrix();sun.position.set(info.c[0]-40,45,info.c[2]+18);sun.target.position.set(info.c[0],0,info.c[2]);tg.set(info.c[0],info.c[1]||2.5,info.c[2]);rad=info.r;th=info.th;ph=.95;
  document.getElementById('icap').textContent=info.cap;light();}
 function light(){hemi.intensity=evening?.22:.62;sun.intensity=evening?.06:.75;hemi.color.set(evening?0xB8C4E0:0xFFF8EE);
  pts.forEach(p=>p.intensity=evening?.9:0);room.traverse(o=>{if(o.material&&o.material.emissive&&o.material.emissive.getHex()>0){o.material.emissiveIntensity=evening?1:.05;}});upd();}
@@ -385,9 +410,9 @@ let drag=null;el.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];e
 el.addEventListener('pointermove',e=>{if(!drag)return;th+=(e.clientX-drag[0])*.008;ph=Math.min(1.35,Math.max(.25,ph-(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];upd();});
 el.addEventListener('pointerup',()=>{drag=null;el.style.cursor='grab';});el.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(info.r*1.7,Math.max(8,rad*(1+e.deltaY*.001)));upd();},{passive:false});
 const bw=document.getElementById('ibtns'),fw=document.getElementById('iflat'),bs=[],fs=[];let cur='living';
-[['Living, dining, kitchen','living'],['Bedroom 1','bed1'],['Bedroom 2 / study','bed2'],['Toilet','bath'],['Ground lobby','lobby0'],['Floor landing','lobby1'],['Terrace','terrace'],['Ground parking','parking'],['Meter and pump rooms','service'],['Mumty','mumty']].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=a[0];b.dataset.k=a[1];b.setAttribute('aria-pressed','false');
+[['Living, dining, kitchen','living'],['Bedroom 1','bed1'],['Bedroom 2 / study','bed2'],['Walk-in wardrobe','walkin'],['Toilet','bath'],['Ground lobby','lobby0'],['Floor landing','lobby1'],['Terrace','terrace'],['Ground parking','parking'],['Meter and pump rooms','service'],['Mumty','mumty']].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=a[0];b.dataset.k=a[1];b.setAttribute('aria-pressed','false');
  b.onclick=()=>{cur=a[1];bs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));build(a[1]);};bw.appendChild(b);bs.push(b);});
-const SETS={a:['living','bed1','bed2','bath'],b:['living','bed1','bath'],c:['lobby0','lobby1'],t:['terrace'],p:['parking'],m:['service'],u:['mumty']};
+const SETS={a:['living','bed1','bed2','walkin','bath'],b:['living','bed1','bath'],c:['lobby0','lobby1'],t:['terrace'],p:['parking'],m:['service'],u:['mumty']};
 [['Flat A · 2BHK','a'],['Flats B and G · 1BHK','b'],['Lobby and stairs','c'],['Terrace','t'],['Parking and entrance','p'],['Meter and pump rooms','m'],['Mumty','u']].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=a[0];b.setAttribute('aria-pressed','false');
  b.onclick=()=>{const set=SETS[a[1]];if(THEMES[a[1]])TH=THEMES[a[1]];fs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
   bs[1].textContent=a[1]==='b'?'Bedroom':'Bedroom 1';bs.forEach(x=>x.hidden=!set.includes(x.dataset.k));if(!set.includes(cur))cur=set[0];bs.find(x=>x.dataset.k===cur).click();};fw.appendChild(b);fs.push(b);});
