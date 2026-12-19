@@ -497,6 +497,24 @@ const SETS={f:['floorAll'],a:['living','bed1','bed2','walkin','bath','bath2','ha
  b.onclick=()=>{const set=SETS[a[1]];if(THEMES[a[1]])TH=THEMES[a[1]];fs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
   bs[1].textContent=a[1]==='b'?'Bedroom':'Bedroom 1';bs.forEach(x=>x.hidden=!set.includes(x.dataset.k));if(!set.includes(cur))cur=set[0];bs.find(x=>x.dataset.k===cur).click();};fw.appendChild(b);fs.push(b);});
 const lb=document.createElement('button');lb.type='button';lb.className='tab';lb.textContent='Evening lights';lb.onclick=()=>{evening=!evening;lb.textContent=evening?'Daylight':'Evening lights';light();};bw.appendChild(lb);
+
+/* ---------- builders for the main building model: assemble rooms, merge into one mesh per material ---------- */
+function mergeInto(src,dst){src.updateMatrixWorld(true);const by=new Map();
+ src.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(o.matrixWorld);
+  if(o.matrixWorld.determinant()<0)['position','normal','uv'].forEach(k=>{const a=g.attributes[k];if(!a)return;const n=a.itemSize,arr=a.array;for(let t=0;t<arr.length;t+=3*n)for(let c=0;c<n;c++){const i=t+n+c,j=t+2*n+c,v=arr[i];arr[i]=arr[j];arr[j]=v;}});
+  if(!by.has(o.material))by.set(o.material,[]);by.get(o.material).push(g);});
+ by.forEach((gs,m)=>{let n=0;gs.forEach(g=>n+=g.attributes.position.count);const pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2);let o=0;
+  gs.forEach(g=>{pos.set(g.attributes.position.array,o*3);nor.set(g.attributes.normal.array,o*3);if(g.attributes.uv)uv.set(g.attributes.uv.array,o*2);o+=g.attributes.position.count;g.dispose();});
+  const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(pos,3));bg.setAttribute('normal',new THREE.BufferAttribute(nor,3));bg.setAttribute('uv',new THREE.BufferAttribute(uv,2));dst.add(new THREE.Mesh(bg,m));});}
+function offline(fn){const sv=[G,room,TH,walls.slice(),lamps],t=new THREE.Group();room=t;G=t;lamps=[];
+ try{fn(t);}finally{G=sv[0];room=sv[1];TH=sv[2];walls.length=0;sv[3].forEach(w=>walls.push(w));lamps=sv[4];}const out=new THREE.Group();mergeInto(t,out);return out;}
+function place(top,parts){parts.forEach(p=>{const sub=new THREE.Group();top.add(sub);sub.position.set(p[4]?50-p[1]:p[1],p[5]||0,p[2]);if(p[4])sub.scale.x=-1;TH=THEMES[p[3]||'a'];room=sub;G=sub;p[0]();});room=top;G=top;}
+let floorCache=null;
+window.LRB={
+ floor(dst){if(!floorCache)floorCache=offline(()=>floorAll());dst.add(floorCache.clone());},
+ ground(dst){dst.add(offline(t=>place(t,[[parking,0,0],[lobby0,18,17.5],[service,18,12.5],[living,0,11,'b',1,.75],[bed1,0,0,'b',1,.75],[bath,12,0,'b',1,.75],[storeB,12,7,'b',1,.75]])));},
+ terrace(dst){dst.add(offline(t=>place(t,[[terrace,0,0]])));}
+};
 window.addEventListener('resize',()=>{Wd=el.clientWidth;H=el.clientHeight;cam.aspect=Wd/H;cam.updateProjectionMatrix();R.setSize(Wd,H);upd();});
 fs[1].click();
 })();

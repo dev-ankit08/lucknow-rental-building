@@ -536,29 +536,31 @@ function seg(g,a,b){const l=new THREE.Line(new THREE.BufferGeometry().setFromPoi
 function dl(g,a,b,t,tk,off){seg(g,a,b);tk=tk||[0,1,0];[a,b].forEach(p=>seg(g,[p[0]-tk[0]*.9,p[1]-tk[1]*.9,p[2]-tk[2]*.9],[p[0]+tk[0]*.9,p[1]+tk[1]*.9,p[2]+tk[2]*.9]));off=off||[0,1.8,0];if(t)lab(g,(a[0]+b[0])/2+off[0],(a[1]+b[1])/2+off[1],(a[2]+b[2])/2+off[2],t,.9);}
 const RT=[[6,6,"Bedroom 1 · 12'×11'"],[15,3.5,"Toilet 6'×7'"],[6,21,"Living 12'×19'"],[15,14,'Dining'],[15,24.5,"Kitchen 6'×9'"],[25,8,"Bedroom 2 · 14'×8'6\""],[26,15,"Toilet 6'×5'"],[25,19.2,'Lobby'],[21,27,"Lift 6'×6'"],[28,24,'Stairs'],[44,6,"Bedroom 12'×11'"],[35,3.5,"Toilet 6'×7'"],[44,21,"Living 12'×19'"],[35,14,'Dining'],[35,24.5,"Kitchen 6'×9'"]];
 function floorG(n){const g=new THREE.Group(),y=.75+10*n;SL.forEach(r=>B(g,r[0],r[1],y-.5,y,r[2],r[3],C.slab));
-WT.forEach(w=>W(g,y,w[0],w[1],w[2],w[3],w[4],w[5],col(w[6])));fA(g,y,false);fA(g,y,true);fM(g,y);K(g,y);
-[[-3,0,-3,-2.85,-2.8,-2],[50,53,52.85,53,51,52.8]].forEach(b=>{B(g,b[0],b[1],y-.5,y,1,29,C.slab);B(g,b[2],b[3],y,y+3.5,1,29,'#9CC7E0',.35);B(g,b[2]-.05,b[3]+.05,y+3.5,y+3.65,1,29,'#555');
+if(window.LRB){const t=new THREE.Group();t.position.y=y+.01;LRB.floor(t);g.add(t);}else{WT.forEach(w=>W(g,y,w[0],w[1],w[2],w[3],w[4],w[5],col(w[6])));fA(g,y,false);fA(g,y,true);fM(g,y);K(g,y);}
+[[-3,0,-3,-2.85,-2.8,-2],[50,53,52.85,53,51,52.8]].forEach(b=>{const ze=window.LRB?11:29;B(g,b[0],b[1],y-.5,y,1,29,C.slab);B(g,b[2],b[3],y,y+3.5,1,ze,'#9CC7E0',.35);B(g,b[2]-.05,b[3]+.05,y+3.5,y+3.65,1,ze,'#555');if(window.LRB)return;
 [[1.5,5],[25,28.5]].forEach(z=>{B(g,b[4],b[5],y,y+1.2,z[0],z[1],C.wood);B(g,b[4]+.05,b[5]-.05,y+1.2,y+2.2,z[0]+.1,z[1]-.1,C.green);});});
 for(let k=0;k<5;k++)B(g,-1,-.4,y,y+9.5,9.6+k*.6,9.85+k*.6,C.wood);B(g,-3.4,-.2,y-.5,y+9.5,0,1,C.terra);B(g,-3.4,-.2,y-.5,y+9.5,29,30,C.terra);
 const lg=new THREE.Group();RT.forEach(r=>lab(lg,r[0],y+4,r[1],r[2],.6));lab(lg,6,y+7.5,15.5,'Flat A · 2BHK',.9);lab(lg,44,y+7.5,15.5,'Flat B · 1BHK',.9);g.add(lg);g.userData.lab=lg;return g;}
 function car(g,x,z,c){B(g,x,x+14,1.5,3.9,z,z+6,c);B(g,x+3.5,x+10,3.9,5.5,z+.4,z+5.6,'#2C3A47');[[x+2.5,z],[x+11.5,z],[x+2.5,z+6],[x+11.5,z+6]].forEach(p=>{const w=Cy(g,1.1,.6,p[0],1.85,p[1],'#1E1E1E');w.rotation.x=Math.PI/2;});}
 function tree(g,x,z){Cy(g,.35,6,x,3,z,C.dk);const s=new THREE.Mesh(new THREE.SphereGeometry(3,12,10),M('#5F8F45'));s.position.set(x,7.5,z);g.add(s);}
 const g0=new THREE.Group();
-B(g0,-7,53.5,-.3,0,-.5,30.5,'#B9B0A0');B(g0,-30,-7,-.35,-.05,-25,55,'#6E6E6E');B(g0,-18.7,-18.3,-.05,0,-25,55,'#EEEEEE');B(g0,0,50,0,.75,0,30,C.slab);B(g0,-7,0,0,.06,21,30,'#A89884');
+B(g0,-7,53.5,-.3,0,-.5,30.5,'#B9B0A0');B(g0,-30,-7,-.35,-.05,-25,55,'#6E6E6E');B(g0,-18.7,-18.3,-.05,0,-25,55,'#EEEEEE');B(g0,0,50,0,.75,0,30,C.slab);if(!window.LRB)B(g0,-7,0,0,.06,21,30,'#A89884');
+if(window.LRB){B(g0,32,53.5,0,5,-.5,0,'#CDBFAD');B(g0,18,53.5,0,5,30,30.5,'#CDBFAD');B(g0,53,53.5,0,5,0,30,'#CDBFAD');const t=new THREE.Group();t.position.y=.76;LRB.ground(t);g0.add(t);tree(g0,-12,-4);tree(g0,-12,34);}else{
 B(g0,-7,53.5,0,5,-.5,0,'#CDBFAD');B(g0,-7,53.5,0,5,30,30.5,'#CDBFAD');B(g0,53,53.5,0,5,0,30,'#CDBFAD');
 [[0,1],[13,24.5],[28.5,30]].forEach(p=>B(g0,-7.3,-6.9,0,5.5,p[0],p[1],'#CDBFAD'));for(let z=1.3;z<13;z+=.75)B(g0,-7.2,-7,0,5,z,z+.12,'#3A3A3A');B(g0,-7.25,-6.95,4.8,5,1,13,'#3A3A3A');for(let z=24.8;z<28.5;z+=.75)B(g0,-7.2,-7,0,5,z,z+.12,'#3A3A3A');
 [0,12,18,32,38,50].forEach(x=>[0,11,22,30].forEach(z=>{const a=Math.min(Math.max(x-.4,0),49.2),b=Math.min(Math.max(z-.65,0),28.7);B(g0,a,a+.8,.75,10.25,b,b+1.3,'#D9D2C6');}));
 car(g0,1.5,1.5,'#B23A3A');car(g0,1.5,13.5,'#E4E4E4');for(let i=0;i<5;i++){B(g0,19+i*2.4,19.7+i*2.4,.75,3.6,5,7.6,'#2F2F2F');B(g0,19+i*2.4,19.7+i*2.4,.75,3.6,8.8,11.4,'#3D4A5C');}
-WG.forEach(w=>W(g0,.75,w[0],w[1],w[2],w[3],w[4],w[5],col(w[6])));fA(g0,.75,true);K(g0,.75);tree(g0,-12,-4);tree(g0,-12,34);tree(g0,-4.5,16);
+WG.forEach(w=>W(g0,.75,w[0],w[1],w[2],w[3],w[4],w[5],col(w[6])));fA(g0,.75,true);K(g0,.75);tree(g0,-12,-4);tree(g0,-12,34);tree(g0,-4.5,16);}
 const l0=new THREE.Group();[[8.5,4.5,'Car 1'],[8.5,16.5,'Car 2'],[25,8,'Two-wheelers'],[21,15,'Meters'],[28,15,'Pump'],[25,19.2,'Lobby'],[21,27,'Lift'],[44,6,"Bedroom 12'×11'"],[35,3.5,'Toilet'],[44,21,"Living 12'×19'"],[35,14,'Dining'],[35,24.5,'Kitchen'],[-3.5,25.5,'Entry']].forEach(r=>lab(l0,r[0],5,r[1],r[2],.6));lab(l0,44,8.3,15.5,'Flat G · 1BHK',.9);g0.add(l0);g0.userData.lab=l0;
 const gR=new THREE.Group(),yr=50.75;SL.forEach(r=>B(gR,r[0],r[1],yr-.5,yr,r[2],r[3],C.slab));
+if(window.LRB){const t=new THREE.Group();t.position.y=yr+.01;LRB.terrace(t);gR.add(t);}else{
 const pw=(x1,x2,z1,z2)=>B(gR,x1,x2,yr,yr+3.5,z1,z2,C.wall);pw(0,18,0,.4);pw(32,50,0,.4);pw(0,.4,0,30);pw(49.6,50,0,30);pw(0,18,29.6,30);pw(32,50,29.6,30);pw(18,18.4,0,4);pw(31.6,32,0,4);pw(18,32,3.6,4);pw(12,15,26.6,27);pw(14.6,15,27,30);pw(35,38,26.6,27);pw(35,35.4,27,30);
 B(gR,-3.4,-.2,yr-.5,yr+3.5,0,30,C.terra);B(gR,-3.55,-3.4,yr+.8,yr+2.6,10,20,'#F2E6CC');
 W(gR,yr,18,17.5,32,17.5,E1,[['d',25,28]],C.wall);W(gR,yr,18,17.5,18,30,E1,[],C.wall);W(gR,yr,32,17.5,32,30,E1,[],C.wall);W(gR,yr,18,30,32,30,E1,[],C.wall);B(gR,17.6,32.4,yr+9.5,yr+10,17.1,30.4,C.slab);
 Cy(gR,2.4,4,21,yr+12,26.6,'#2E2E2E');Cy(gR,2.4,4,28.6,yr+12,26.6,'#2E2E2E');
 [[1.5,13],[1.5,28.5],[11.5,13],[11.5,28.5]].forEach(p=>B(gR,p[0]-.3,p[0]+.3,yr,yr+8,p[1]-.3,p[1]+.3,C.wood));for(let z=13;z<=28.5;z+=1.5)B(gR,1.2,11.8,yr+8,yr+8.4,z,z+.5,C.wood);B(gR,2,3.5,yr,yr+1.5,16,26,C.wood);B(gR,5,8,yr,yr+2.4,19,23,C.dk);
 [3,5,7,9].forEach(z=>B(gR,2,11,yr+5,yr+5.06,z,z+.06,'#777'));B(gR,1.8,2.1,yr,yr+5.2,2.8,9.3,'#777');B(gR,10.9,11.2,yr,yr+5.2,2.8,9.3,'#777');
-[1.5,9.5,17.5].forEach(z=>{const p=B(gR,39,49,yr+2,yr+2.2,z,z+6,'#1F3550');p.rotation.x=-.3;B(gR,39.5,48.5,yr,yr+2,z+1.5,z+4.5,'#888',.5);});
+[1.5,9.5,17.5].forEach(z=>{const p=B(gR,39,49,yr+2,yr+2.2,z,z+6,'#1F3550');p.rotation.x=-.3;B(gR,39.5,48.5,yr,yr+2,z+1.5,z+4.5,'#888',.5);});}
 const D=new THREE.Group();
 dl(D,[-8.5,.3,0],[-8.5,.3,30],"30'-0\" plot width",[1,0,0]);dl(D,[-7,.3,-3],[53,.3,-3],"60'-0\" plot depth",[0,0,1]);
 dl(D,[-7,.3,33],[0,.3,33],"7'-0\" front open",[0,0,1]);dl(D,[50,.3,33],[53,.3,33],"3'-0\" rear",[0,0,1],[0,1.8,1.5]);
