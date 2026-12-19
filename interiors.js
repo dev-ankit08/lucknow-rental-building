@@ -22,6 +22,8 @@ const CANV={
  tile:cv(256,256,(x,w,h)=>{x.fillStyle='#D9DDD9';x.fillRect(0,0,w,h);for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.fillStyle=`hsl(160,${6+rnd()*4}%,${80+rnd()*5}%)`;x.fillRect(i*64+2,j*64+2,60,60);}}),
  zellige:cv(256,256,(x,w,h)=>{x.fillStyle='#E9E4DA';x.fillRect(0,0,w,h);for(let i=0;i<8;i++)for(let j=0;j<8;j++){x.fillStyle=`hsl(${150+rnd()*15},${18+rnd()*10}%,${46+rnd()*10}%)`;x.fillRect(i*32+1.5,j*32+1.5,29,29);}}),
  zellT:cv(256,256,(x,w,h)=>{x.fillStyle='#EDE6DA';x.fillRect(0,0,w,h);for(let i=0;i<8;i++)for(let j=0;j<8;j++){x.fillStyle=`hsl(${12+rnd()*10},${40+rnd()*12}%,${52+rnd()*10}%)`;x.fillRect(i*32+1.5,j*32+1.5,29,29);}}),
+ terrazzo:cv(256,256,(x,w,h)=>{x.fillStyle='#EEE9E0';x.fillRect(0,0,w,h);const cs=['#C26A4A','#8FA48A','#9A8F84','#D8C3A5','#5E5A55','#E3D5C0'];for(let k=0;k<420;k++){x.fillStyle=cs[k%6];x.beginPath();const cx=rnd()*w,cy=rnd()*h,r=1+rnd()*4.5;x.moveTo(cx+r,cy);for(let a=1;a<6;a++)x.lineTo(cx+r*(.6+rnd()*.5)*Math.cos(a*1.2566),cy+r*(.6+rnd()*.5)*Math.sin(a*1.2566));x.fill();}}),
+ fluted:cv(256,256,(x,w,h)=>{for(let i=0;i<16;i++){const g=x.createLinearGradient(i*16,0,i*16+16,0);g.addColorStop(0,'#7E937A');g.addColorStop(.5,'#A3B59E');g.addColorStop(1,'#728A6E');x.fillStyle=g;x.fillRect(i*16,0,16,h);}}),
  jaali:cv(256,256,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.globalCompositeOperation='destination-out';const s=64;
   for(let i=0;i<4;i++)for(let j=0;j<4;j++){const cx=i*s+s/2,cy=j*s+s/2;x.beginPath();for(let k=0;k<16;k++){const r=k%2?13:26,a=k*Math.PI/8;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));}x.fill();
   [[0,0],[s,0],[0,s],[s,s]].forEach(o=>{x.beginPath();x.arc(i*s+o[0],j*s+o[1],7,0,7);x.fill();});}}),
@@ -393,10 +395,37 @@ function walkin(){const wc=P.ivory,carc=std('#ffffff',{map:tex('wood',.3,.3),col
  ceilLight(1.6,2.2,7.2,'cone');
  return {w:3,d:5,c:[1.5,4,2.5],r:18,th:-.95,name:'Walk-in wardrobe',cap:'Walk-in wardrobe (3×5) off bedroom 2 in Flat A. Oak carcass with double hanging and a loft for suitcases on the back wall, drawers, shoe racks and open shelves for folded clothes on one side, a full-length brass-framed mirror on chikankari-motif wallpaper with bag hooks on the other, warm LED strips under the shelves, a cane laundry basket and a brass cone pendant.'};}
 
+/* ---------- Room 11: toilet 2 of Flat A (6×5, plan x 23-29, z 12.5-17.5) ---------- */
+function bath2(){const wc='#F1ECE3',terr=(rx,ry)=>std('#ffffff',{map:tex('terrazzo',rx,ry),roughness:.35}),flt=(rx,ry)=>std('#ffffff',{map:tex('fluted',rx,ry),roughness:.3});
+ floor(0,6,0,5,terr(2,1.6));
+ const Ww=wallSide('w',6,5,[['d',1,3.5]],wc),We=wallSide('e',6,5,[],wc),Wn=wallSide('n',6,5,[],wc),Ws=wallSide('s',6,5,[],wc);
+ /* fluted sage tiles to 4 ft, limewash above, terracotta zellige in the shower */
+ face(Ws,0,6,0,4,.04,flt(6,1));face(Ww,3.5,5,0,4,.04,flt(1.5,1));face(Ww,0,1,0,4,.04,flt(1,1));face(We,2.6,5,0,4,.04,flt(2.4,1));
+ face(Wn,3.8,6,0,7.5,.04,MT.zellT(2,7));face(We,0,2.6,0,7.5,.04,MT.zellT(2.6,7));face(Wn,0,3.8,0,4,.04,flt(3.8,1));
+ [[Ws,6],[Wn,3.8]].forEach(q=>face(q[0],0,q[1],4,4.1,.07,MT.brass));face(We,2.6,5,4,4.1,.07,MT.brass);
+ /* shower corner: glass, brass rain shower, niche, teak stool, linear drain */
+ box(3.78,3.82,0,7,0,1.9,MT.glass).castShadow=false;box(3.8,6,0,7,2.58,2.62,MT.glass).castShadow=false;box(3.76,3.84,7,7.06,0,2.62,MT.brass);box(3.76,6,7,7.06,2.56,2.64,MT.brass);
+ cyl(.5,.5,.06,5.1,7.3,1.1,MT.brass);box(5.1,5.98,7.36,7.42,1.05,1.15,MT.brass);box(5.94,6,3.4,4.2,1.2,1.5,MT.brass);box(5.92,5.98,3.1,3.2,1.3,1.4,MT.brass);
+ box(4.2,5.4,4.2,5.4,.04,.38,'#B8AE9E');[[4.4,'#F2EFE8'],[4.7,P.indigo],[5,'#C9A15B']].forEach(b=>cyl(.1,.1,.55,b[0],4.25,.2,b[1]));
+ box(4.4,5.2,0,1.4,1.2,1.9,MT.teak());box(3.9,5.9,0,.02,2.3,2.45,MT.chrome);
+ /* vanity on the back wall: floating teak, terrazzo top, undermount basin, arched brass mirror, sconces */
+ box(.6,3.2,1.6,2.8,4.1,4.96,MT.teak());box(.55,3.25,2.8,2.95,4,4.96,terr(1,.4));for(let k=0;k<3;k++)box(.75+k*.8,1.35+k*.8,1.75,2.65,4.08,4.1,MT.teak());[1.05,1.85,2.65].forEach(x=>box(x-.15,x+.15,2.5,2.56,4.06,4.08,MT.brass));
+ cyl(.5,.45,.12,1.9,2.85,4.45,'#FBFBFB');cyl(.04,.04,.6,1.9,3.2,4.9,MT.brass);box(1.86,1.94,3.75,3.8,4.55,4.9,MT.brass);
+ const arch=(r,dz,m)=>{box(1.9-r,1.9+r,3.6,5.6,4.96-dz-.03,4.96-dz,m);const d=cyl(r,r,.03,0,0,0,m);d.rotation.x=Math.PI/2;d.position.set(1.9,5.6,4.96-dz-.015);};
+ arch(.95,.02,MT.brass);arch(.85,.05,std('#D3DEE3',{metalness:.25,roughness:.08}));
+ [[.55],[3.25]].forEach(x=>{box(x[0]-.05,x[0]+.05,5.3,5.6,4.85,4.96,MT.brass);sph(.22,x[0],5.6,4.75,std('#FFF3DF',{emissive:'#FFD08A',emissiveIntensity:0}));lamps.push([x[0],5.6,4.4]);});
+ 
+ /* WC with concealed cistern, brass flush plate; towel ladder; exhaust grille; mat */
+ face(We,2.9,4.8,0,3.6,.5,MT.teak());face(We,3.6,4.1,3,3.35,.03,MT.brass,.5);box(4.9,5.5,.9,2.3,3.4,4.3,'#FBFBFB');sph(.5,4.95,1.65,3.85,'#FFFFFF',1.15,.45,.9);
+ [3.9,4.7].forEach(z=>box(.05,.15,.5,5,z,z+.06,MT.brass));for(let y=.9;y<5;y+=.8)box(.05,.15,y,y+.05,3.9,4.76,MT.brass);box(.15,.25,2.6,4.4,3.95,4.7,'#F2EFE8');
+ face(Wn,.8,1.8,7.8,8.4,.05,'#D9D6D0');for(let y=7.9;y<8.4;y+=.12)face(Wn,.85,1.75,y,y+.05,.02,'#9AA3AD',.05);
+ box(1,2.8,0,.03,2.6,3.8,std('#ffffff',{map:tex('rug2',1,1)}));ceilLight(2,2.2,7.4,'globe');
+ return {w:6,d:5,c:[3,3,2.5],r:17,th:-2.6,name:'Toilet 2',cap:'Toilet 2 (6×5), off the hall in Flat A. Terrazzo floor, sage fluted tiles to 4 ft with a brass trim line and limewash above, terracotta zellige-look tiles in the shower corner. Glass shower with brass rain shower, tiled niche, teak stool and linear drain; floating teak vanity with terrazzo top, undermount basin, wall-mounted brass tap, arched brass mirror and two globe sconces; wall-hung WC with concealed cistern and brass flush plate; brass towel ladder and a high exhaust grille.'};}
+
 /* ---------- viewer ---------- */
 const hemi=new THREE.HemisphereLight(0xFFF8EE,0x8C7B66,.6);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xFFF1DC,.75);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;const sc=sun.shadow.camera;sc.left=sc.bottom=-20;sc.right=sc.top=20;sc.near=1;sc.far=120;scene.add(sun);scene.add(sun.target);
-let room=null,pts=[],evening=false,info;const rooms={living:living,bed1:bed1,bed2:bed2,bath:bath,lobby0:lobby0,lobby1:lobby1,terrace:terrace,parking:parking,service:service,mumty:mumty,walkin:walkin};
+let room=null,pts=[],evening=false,info;const rooms={living:living,bed1:bed1,bed2:bed2,bath:bath,lobby0:lobby0,lobby1:lobby1,terrace:terrace,parking:parking,service:service,mumty:mumty,walkin:walkin,bath2:bath2};
 function build(k){if(room)scene.remove(room);walls.length=0;lamps=[];pts.forEach(p=>scene.remove(p));pts=[];room=new THREE.Group();G=room;scene.add(room);info=rooms[k]();if(TH.caps&&TH.caps[k])info.cap=TH.caps[k];
  lamps.forEach(l=>{const p=new THREE.PointLight(0xFFC98A,0,16,2);p.position.set(l[0],l[1]-.3,l[2]);scene.add(p);pts.push(p);});
  const ex=Math.max(20,Math.max(info.w,info.d)*.75);sc.left=sc.bottom=-ex;sc.right=sc.top=ex;sc.far=200;sc.updateProjectionMatrix();sun.position.set(info.c[0]-40,45,info.c[2]+18);sun.target.position.set(info.c[0],0,info.c[2]);tg.set(info.c[0],info.c[1]||2.5,info.c[2]);rad=info.r;th=info.th;ph=.95;
@@ -410,9 +439,9 @@ let drag=null;el.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];e
 el.addEventListener('pointermove',e=>{if(!drag)return;th+=(e.clientX-drag[0])*.008;ph=Math.min(1.35,Math.max(.25,ph-(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];upd();});
 el.addEventListener('pointerup',()=>{drag=null;el.style.cursor='grab';});el.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(info.r*1.7,Math.max(8,rad*(1+e.deltaY*.001)));upd();},{passive:false});
 const bw=document.getElementById('ibtns'),fw=document.getElementById('iflat'),bs=[],fs=[];let cur='living';
-[['Living, dining, kitchen','living'],['Bedroom 1','bed1'],['Bedroom 2 / study','bed2'],['Walk-in wardrobe','walkin'],['Toilet','bath'],['Ground lobby','lobby0'],['Floor landing','lobby1'],['Terrace','terrace'],['Ground parking','parking'],['Meter and pump rooms','service'],['Mumty','mumty']].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=a[0];b.dataset.k=a[1];b.setAttribute('aria-pressed','false');
+[['Living, dining, kitchen','living'],['Bedroom 1','bed1'],['Bedroom 2 / study','bed2'],['Walk-in wardrobe','walkin'],['Toilet','bath'],['Toilet 2','bath2'],['Ground lobby','lobby0'],['Floor landing','lobby1'],['Terrace','terrace'],['Ground parking','parking'],['Meter and pump rooms','service'],['Mumty','mumty']].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=a[0];b.dataset.k=a[1];b.setAttribute('aria-pressed','false');
  b.onclick=()=>{cur=a[1];bs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));build(a[1]);};bw.appendChild(b);bs.push(b);});
-const SETS={a:['living','bed1','bed2','walkin','bath'],b:['living','bed1','bath'],c:['lobby0','lobby1'],t:['terrace'],p:['parking'],m:['service'],u:['mumty']};
+const SETS={a:['living','bed1','bed2','walkin','bath','bath2'],b:['living','bed1','bath'],c:['lobby0','lobby1'],t:['terrace'],p:['parking'],m:['service'],u:['mumty']};
 [['Flat A · 2BHK','a'],['Flats B and G · 1BHK','b'],['Lobby and stairs','c'],['Terrace','t'],['Parking and entrance','p'],['Meter and pump rooms','m'],['Mumty','u']].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=a[0];b.setAttribute('aria-pressed','false');
  b.onclick=()=>{const set=SETS[a[1]];if(THEMES[a[1]])TH=THEMES[a[1]];fs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
   bs[1].textContent=a[1]==='b'?'Bedroom':'Bedroom 1';bs.forEach(x=>x.hidden=!set.includes(x.dataset.k));if(!set.includes(cur))cur=set[0];bs.find(x=>x.dataset.k===cur).click();};fw.appendChild(b);fs.push(b);});
